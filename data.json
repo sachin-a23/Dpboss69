@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "12\/1\/2026, 8:24:41 AM",
+  "last_updated": "12\/1\/2026, 8:24:54 AM",
   "markets": [
     "SRIDEVI",
     "TIME BAZAR",
@@ -8229,6 +8229,12 @@
       "marketName": "RAJDHANI NIGHT",
       "date": "30-11-2026",
       "result": "458 - 78 - 468",
+      "isHoliday": false
+    },
+    {
+      "marketName": "KALYAN NIGHT",
+      "date": "30-11-2026",
+      "result": "789 - 45 - 140",
       "isHoliday": false
     }
   ]
