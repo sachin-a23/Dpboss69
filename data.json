@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "12\/1\/2026, 8:20:25 AM",
+  "last_updated": "12\/1\/2026, 8:24:26 AM",
   "markets": [
     "SRIDEVI",
     "TIME BAZAR",
@@ -8217,6 +8217,12 @@
       "marketName": "RAJDHANI DAY",
       "date": "30-11-2026",
       "result": "189 - 83 - 256",
+      "isHoliday": false
+    },
+    {
+      "marketName": "MAIN BAZAR",
+      "date": "30-11-2026",
+      "result": "116 - 88 - 125",
       "isHoliday": false
     }
   ]
