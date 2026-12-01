@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "12\/1\/2026, 8:25:11 AM",
+  "last_updated": "12\/1\/2026, 8:25:27 AM",
   "markets": [
     "SRIDEVI",
     "TIME BAZAR",
@@ -8241,6 +8241,12 @@
       "marketName": "MILAN NIGHT",
       "date": "30-11-2026",
       "result": "229 - 35 - 780",
+      "isHoliday": false
+    },
+    {
+      "marketName": "MADHUR NIGHT",
+      "date": "30-11-2026",
+      "result": "156 - 22 - 138",
       "isHoliday": false
     }
   ]
