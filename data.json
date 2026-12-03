@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "12\/2\/2026, 8:28:01 AM",
+  "last_updated": "12\/3\/2026, 7:49:53 AM",
   "markets": [
     "SRIDEVI",
     "TIME BAZAR",
@@ -6360,6 +6360,78 @@
       "isHoliday": false
     },
     {
+      "marketName": "MAIN BAZAR",
+      "date": "30-11-2026",
+      "result": "116 - 88 - 125",
+      "isHoliday": false
+    },
+    {
+      "marketName": "MAIN BAZAR",
+      "date": "01-12-2026",
+      "result": "188 - 77 - 458",
+      "isHoliday": false
+    },
+    {
+      "marketName": "RAJDHANI NIGHT",
+      "date": "30-11-2026",
+      "result": "458 - 78 - 468",
+      "isHoliday": false
+    },
+    {
+      "marketName": "RAJDHANI NIGHT",
+      "date": "01-12-2026",
+      "result": "450 - 98 - 260",
+      "isHoliday": false
+    },
+    {
+      "marketName": "KALYAN NIGHT",
+      "date": "30-11-2026",
+      "result": "789 - 45 - 140",
+      "isHoliday": false
+    },
+    {
+      "marketName": "KALYAN NIGHT",
+      "date": "01-12-2026",
+      "result": "578 - 00 - 578",
+      "isHoliday": false
+    },
+    {
+      "marketName": "MILAN NIGHT",
+      "date": "30-11-2026",
+      "result": "229 - 35 - 780",
+      "isHoliday": false
+    },
+    {
+      "marketName": "MILAN NIGHT",
+      "date": "01-12-2026",
+      "result": "457 - 62 - 129",
+      "isHoliday": false
+    },
+    {
+      "marketName": "MADHUR NIGHT",
+      "date": "30-11-2026",
+      "result": "156 - 22 - 138",
+      "isHoliday": false
+    },
+    {
+      "marketName": "MADHUR NIGHT",
+      "date": "01-12-2026",
+      "result": "789 - 45 - 168",
+      "isHoliday": false
+    },
+    {
+      "marketName": "SRIDEVI NIGHT",
+      "date": "30-11-2026",
+      "result": "467 - 71 - 290",
+      "isHoliday": false
+    },
+    {
+      "marketName": "SRIDEVI NIGHT",
+      "date": "01-12-2026",
+      "result": "247 - 33 - 238",
+      "isHoliday": false
+    },
+    {
       "marketName": "SRIDEVI",
       "date": "20-01-2026",
       "result": "158 - 45 - 177",
@@ -8256,75 +8328,9 @@
       "isHoliday": false
     },
     {
-      "marketName": "MAIN BAZAR",
-      "date": "30-11-2026",
-      "result": "116 - 88 - 125",
-      "isHoliday": false
-    },
-    {
-      "marketName": "MAIN BAZAR",
-      "date": "01-12-2026",
-      "result": "188 - 77 - 458",
-      "isHoliday": false
-    },
-    {
-      "marketName": "RAJDHANI NIGHT",
-      "date": "30-11-2026",
-      "result": "458 - 78 - 468",
-      "isHoliday": false
-    },
-    {
-      "marketName": "RAJDHANI NIGHT",
-      "date": "01-12-2026",
-      "result": "450 - 98 - 260",
-      "isHoliday": false
-    },
-    {
-      "marketName": "KALYAN NIGHT",
-      "date": "30-11-2026",
-      "result": "789 - 45 - 140",
-      "isHoliday": false
-    },
-    {
-      "marketName": "KALYAN NIGHT",
-      "date": "01-12-2026",
-      "result": "578 - 00 - 578",
-      "isHoliday": false
-    },
-    {
-      "marketName": "MILAN NIGHT",
-      "date": "30-11-2026",
-      "result": "229 - 35 - 780",
-      "isHoliday": false
-    },
-    {
-      "marketName": "MILAN NIGHT",
-      "date": "01-12-2026",
-      "result": "457 - 62 - 129",
-      "isHoliday": false
-    },
-    {
-      "marketName": "MADHUR NIGHT",
-      "date": "30-11-2026",
-      "result": "156 - 22 - 138",
-      "isHoliday": false
-    },
-    {
-      "marketName": "MADHUR NIGHT",
-      "date": "01-12-2026",
-      "result": "789 - 45 - 168",
-      "isHoliday": false
-    },
-    {
-      "marketName": "SRIDEVI NIGHT",
-      "date": "30-11-2026",
-      "result": "467 - 71 - 290",
-      "isHoliday": false
-    },
-    {
-      "marketName": "SRIDEVI NIGHT",
-      "date": "01-12-2026",
-      "result": "247 - 33 - 238",
+      "marketName": "SRIDEVI",
+      "date": "02-12-2026",
+      "result": "460 - 09 - 180",
       "isHoliday": false
     }
   ]
