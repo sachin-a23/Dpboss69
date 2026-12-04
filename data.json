@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "12\/4\/2026, 8:12:18 AM",
+  "last_updated": "12\/4\/2026, 8:12:54 AM",
   "markets": [
     "SRIDEVI",
     "TIME BAZAR",
@@ -17,18 +17,6 @@
     "Kalyan"
   ],
   "records": [
-    {
-      "marketName": "MAIN BAZAR",
-      "date": "30-11-2026",
-      "result": "116 - 88 - 125",
-      "isHoliday": false
-    },
-    {
-      "marketName": "MAIN BAZAR",
-      "date": "01-12-2026",
-      "result": "188 - 77 - 458",
-      "isHoliday": false
-    },
     {
       "marketName": "Kalyan",
       "date": "20-01-2026",
@@ -8427,6 +8415,24 @@
       "marketName": "RAJDHANI NIGHT",
       "date": "02-12-2026",
       "result": "266 - 46 - 150",
+      "isHoliday": false
+    },
+    {
+      "marketName": "MAIN BAZAR",
+      "date": "30-11-2026",
+      "result": "116 - 88 - 125",
+      "isHoliday": false
+    },
+    {
+      "marketName": "MAIN BAZAR",
+      "date": "01-12-2026",
+      "result": "188 - 77 - 458",
+      "isHoliday": false
+    },
+    {
+      "marketName": "MAIN BAZAR",
+      "date": "02-12-2026",
+      "result": "340 - 73 - 256",
       "isHoliday": false
     }
   ]
