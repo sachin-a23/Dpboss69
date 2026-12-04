@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "12\/4\/2026, 8:10:16 AM",
+  "last_updated": "12\/4\/2026, 8:10:57 AM",
   "markets": [
     "SRIDEVI",
     "TIME BAZAR",
@@ -51,18 +51,6 @@
       "marketName": "KALYAN NIGHT",
       "date": "01-12-2026",
       "result": "578 - 00 - 578",
-      "isHoliday": false
-    },
-    {
-      "marketName": "MILAN NIGHT",
-      "date": "30-11-2026",
-      "result": "229 - 35 - 780",
-      "isHoliday": false
-    },
-    {
-      "marketName": "MILAN NIGHT",
-      "date": "01-12-2026",
-      "result": "457 - 62 - 129",
       "isHoliday": false
     },
     {
@@ -8409,6 +8397,24 @@
       "marketName": "MADHUR NIGHT",
       "date": "02-12-2026",
       "result": "239 - 49 - 270",
+      "isHoliday": false
+    },
+    {
+      "marketName": "MILAN NIGHT",
+      "date": "30-11-2026",
+      "result": "229 - 35 - 780",
+      "isHoliday": false
+    },
+    {
+      "marketName": "MILAN NIGHT",
+      "date": "01-12-2026",
+      "result": "457 - 62 - 129",
+      "isHoliday": false
+    },
+    {
+      "marketName": "MILAN NIGHT",
+      "date": "02-12-2026",
+      "result": "570 - 23 - 580",
       "isHoliday": false
     }
   ]
