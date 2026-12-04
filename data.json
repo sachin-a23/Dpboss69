@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "12\/4\/2026, 8:08:35 AM",
+  "last_updated": "12\/4\/2026, 8:09:37 AM",
   "markets": [
     "SRIDEVI",
     "TIME BAZAR",
@@ -75,18 +75,6 @@
       "marketName": "MADHUR NIGHT",
       "date": "01-12-2026",
       "result": "789 - 45 - 168",
-      "isHoliday": false
-    },
-    {
-      "marketName": "SRIDEVI NIGHT",
-      "date": "30-11-2026",
-      "result": "467 - 71 - 290",
-      "isHoliday": false
-    },
-    {
-      "marketName": "SRIDEVI NIGHT",
-      "date": "01-12-2026",
-      "result": "247 - 33 - 238",
       "isHoliday": false
     },
     {
@@ -8397,6 +8385,24 @@
       "marketName": "RAJDHANI DAY",
       "date": "03-12-2026",
       "result": "200 - 29 - 117",
+      "isHoliday": false
+    },
+    {
+      "marketName": "SRIDEVI NIGHT",
+      "date": "30-11-2026",
+      "result": "467 - 71 - 290",
+      "isHoliday": false
+    },
+    {
+      "marketName": "SRIDEVI NIGHT",
+      "date": "01-12-2026",
+      "result": "247 - 33 - 238",
+      "isHoliday": false
+    },
+    {
+      "marketName": "SRIDEVI NIGHT",
+      "date": "02-12-2026",
+      "result": "278 - 71 - 236",
       "isHoliday": false
     }
   ]
