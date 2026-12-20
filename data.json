@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "12\/20\/2026, 7:46:43 AM",
+  "last_updated": "12\/20\/2026, 5:11:01 PM",
   "markets": [
     "SRIDEVI",
     "TIME BAZAR",
@@ -9010,6 +9010,12 @@
       "date": "19-12-2026",
       "result": "180 - 99 - 450",
       "isHoliday": false
+    },
+    {
+      "marketName": "Kalyan",
+      "date": "20-12-2026",
+      "result": "*** - ** - ***",
+      "isHoliday": true
     }
   ]
 }
