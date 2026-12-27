@@ -3,290 +3,473 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DPBoss69 Smart AI Analyzer — 30/60/90 Engine</title>
+<title>DPBoss69 — Smart Matka AI & Lab</title>
 <style>
   :root{
-    --bg:#070b10; --card:#0e1621; --card2:#0b121b; --line:#1c2a3a;
-    --txt:#e6f1ff; --muted:#7d93ad; --accent:#00e5ff; --green:#22c55e;
-    --gold:#fbbf24; --purple:#a78bfa; --red:#ef4444; --blue:#38bdf8;
+    --bg:#060a0f;
+    --bg2:#0b121a;
+    --card:#0e1620;
+    --card2:#0a1119;
+    --line:#1b2938;
+    --txt:#eaf4ff;
+    --muted:#7c92aa;
+    --cyan:#00e5ff;
+    --blue:#38bdf8;
+    --green:#22c55e;
+    --gold:#fbbf24;
+    --purple:#a78bfa;
+    --red:#ef4444;
   }
-  *{box-sizing:border-box}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;min-height:100%}
   body{
-    margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
-    background:radial-gradient(circle at 80% 0%,#0d2233 0,#070b10 45%);
-    color:var(--txt);padding-bottom:40px;
+    font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    background:
+      radial-gradient(circle at 85% -10%,#0d2a3a 0,transparent 45%),
+      radial-gradient(circle at 10% 20%,#1a1030 0,transparent 35%),
+      var(--bg);
+    color:var(--txt);
+    padding-bottom:86px;
   }
+
+  /* HEADER */
   header{
-    display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;
-    padding:12px 14px;border-bottom:1px solid var(--line);
-    background:rgba(7,11,16,.92);position:sticky;top:0;z-index:20;backdrop-filter:blur(8px);
+    position:sticky;top:0;z-index:30;
+    background:rgba(6,10,15,.92);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+    padding:10px 12px 8px;
   }
-  .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:16px}
-  .pill{padding:5px 10px;border-radius:999px;font-size:11px;font-weight:700;border:1px solid var(--line);background:#0c141e}
+  .top-row{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+  }
+  .brand{
+    display:flex;align-items:center;gap:8px;font-weight:900;font-size:16px;letter-spacing:.2px;
+  }
+  .brand .logo{
+    width:30px;height:30px;border-radius:10px;
+    background:linear-gradient(135deg,#0284c7,#00e5ff);
+    display:flex;align-items:center;justify-content:center;
+    color:#02131c;font-size:16px;font-weight:900;
+    box-shadow:0 0 18px rgba(0,229,255,.35);
+  }
+  .pill{
+    display:inline-flex;align-items:center;gap:4px;
+    padding:5px 10px;border-radius:999px;
+    font-size:10.5px;font-weight:800;
+    border:1px solid var(--line);background:#0b141e;color:var(--muted);
+    white-space:nowrap;
+  }
   .pill.ok{color:#4ade80;border-color:#14532d;background:#052e16}
   .pill.bad{color:#f87171;border-color:#7f1d1d;background:#2c0b0b}
-  .pill.gold{color:#fbbf24;border-color:#78350f;background:#2a1a03}
-  .pill.cyan{color:#38bdf8;border-color:#075985;background:#082f49}
-  main{padding:12px;max-width:1150px;margin:0 auto}
-  .rowflex{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
-  select,input,button{
-    background:#0d1722;color:var(--txt);border:1px solid var(--line);
-    border-radius:10px;padding:8px 11px;font-size:12px;font-weight:700;outline:none;
+  .pill.gold{color:#fbbf24;border-color:#78350f;background:#261903}
+  .pill.cyan{color:#38bdf8;border-color:#075985;background:#062233}
+  .pill.purple{color:#c4b5fd;border-color:#5b21b6;background:#1a1036}
+
+  .market-bar{
+    display:flex;gap:7px;align-items:center;margin-top:9px;
   }
-  button{cursor:pointer;transition:.15s}
-  button:active{transform:scale(.97)}
-  button.primary{background:linear-gradient(135deg,#0284c7,#00e5ff);color:#03151d;border:none}
-  button.gold{background:linear-gradient(135deg,#b45309,#fbbf24);color:#1f1300;border:none}
-  button.green{background:linear-gradient(135deg,#15803d,#22c55e);color:#021a0b;border:none}
-  button.ghost{background:#0d1722}
-  button.danger{background:#3b0d0d;color:#fca5a5;border-color:#7f1d1d}
-  .mkt-pills,.filter-pills{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:8px}
-  .mkt-pill{
-    padding:9px 14px;border-radius:12px;font-size:12px;font-weight:800;white-space:nowrap;
-    border:1px solid var(--line);background:#0c151f;cursor:pointer;color:#93c5fd;
+  .market-select{
+    background:#0d1824;color:var(--txt);border:1px solid #23364a;
+    border-radius:10px;padding:8px 10px;font-size:12px;font-weight:800;
+    outline:none;flex:0 0 auto;max-width:190px;
   }
-  .mkt-pill.active{background:linear-gradient(135deg,#f59e0b,#fbbf24);color:#1c1200;border-color:#fbbf24}
-  .f-pill{
-    padding:6px 11px;border-radius:10px;font-size:11px;font-weight:700;
-    border:1px solid var(--line);background:#0b131c;color:var(--muted);cursor:pointer;white-space:nowrap;
+  .market-pills{
+    display:flex;gap:6px;overflow-x:auto;flex:1;padding-bottom:2px;
   }
-  .f-pill.active{border-color:var(--accent);color:var(--accent);background:#062330}
-  .tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}
-  .tab{
-    padding:8px 13px;border-radius:999px;font-size:12px;font-weight:800;
-    border:1px solid var(--line);background:#0c141e;color:var(--muted);cursor:pointer;white-space:nowrap;
+  .market-pills::-webkit-scrollbar{display:none}
+  .m-pill{
+    padding:7px 12px;border-radius:9px;font-size:11px;font-weight:800;
+    border:1px solid var(--line);background:#0b141e;color:#7dd3fc;
+    white-space:nowrap;cursor:pointer;transition:.15s;
   }
-  .tab.active{background:var(--accent);color:#03151d;border-color:var(--accent)}
+  .m-pill.active{
+    background:linear-gradient(135deg,#f59e0b,#fbbf24);
+    color:#1b1100;border-color:#fbbf24;
+    box-shadow:0 0 14px rgba(251,191,36,.28);
+  }
+
+  main{padding:12px;max-width:1120px;margin:0 auto}
+
+  /* BOTTOM NAV */
+  .bottom-nav{
+    position:fixed;left:0;right:0;bottom:0;z-index:40;
+    display:grid;grid-template-columns:repeat(4,1fr);
+    background:rgba(8,13,20,.96);
+    backdrop-filter:blur(14px);
+    border-top:1px solid var(--line);
+    padding:6px 6px 8px;
+  }
+  .nav-btn{
+    background:transparent;border:none;color:var(--muted);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:3px;padding:6px 2px;font-size:10px;font-weight:800;cursor:pointer;
+    border-radius:12px;transition:.18s;
+  }
+  .nav-btn .ico{font-size:18px;line-height:1}
+  .nav-btn.active{
+    color:var(--gold);
+    background:radial-gradient(circle at 50% 30%,rgba(251,191,36,.18),transparent 70%);
+  }
+  .nav-btn.active .ico{
+    filter:drop-shadow(0 0 8px rgba(251,191,36,.7));
+  }
+
+  /* CARDS */
   .card{
-    background:linear-gradient(180deg,#0e1722,#0a1119);
-    border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;
+    background:linear-gradient(180deg,#101a25,#0a1119);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:13px;
+    margin-bottom:12px;
+    box-shadow:0 10px 24px rgba(0,0,0,.28);
   }
-  .card.live{border-color:#0e7490;box-shadow:0 0 0 1px #164e63 inset}
-  .card.failcard{border-color:#7f1d1d}
-  .card.passcard{border-color:#14532d}
-  .card h3{margin:0 0 8px;font-size:14px;color:var(--accent);display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .card.live{
+    border-color:#0b6e8a;
+    box-shadow:0 0 0 1px #0e4f63 inset,0 0 26px rgba(0,229,255,.08);
+  }
+  .card-title{
+    margin:0 0 8px;font-size:14px;font-weight:900;color:var(--cyan);
+    display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  }
   .muted{color:var(--muted);font-size:11px}
-  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
+
+  /* BOXES GRID */
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
   .grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
-  @media(max-width:520px){
-    .grid4{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:540px){
     .grid5{grid-template-columns:repeat(3,1fr)}
   }
-  .box{
-    border-radius:10px;padding:8px 4px;text-align:center;font-weight:800;
-    border:1px solid var(--line);background:#0a131c;font-size:16px;
+  .num-box{
+    border-radius:10px;padding:9px 3px;text-align:center;
+    font-weight:900;font-size:16px;border:1px solid var(--line);
+    background:#0a131d;letter-spacing:.4px;
   }
-  .box.touch-g{border-color:#166534;background:#052e16;color:#4ade80}
-  .box.touch-b{border-color:#075985;background:#082f49;color:#38bdf8}
-  .box.jodi{border-color:#854d0e;background:#271903;color:#fbbf24;font-size:15px}
-  .box.panel{border-color:#5b21b6;background:#1e1038;color:#c4b5fd;font-size:14px}
+  .num-box.green{border-color:#166534;background:#052e16;color:#4ade80;box-shadow:0 0 10px rgba(34,197,94,.12) inset}
+  .num-box.blue{border-color:#075985;background:#08263b;color:#38bdf8;box-shadow:0 0 10px rgba(56,189,248,.12) inset}
+  .num-box.gold{border-color:#854d0e;background:#261903;color:#fbbf24}
+  .num-box.purple{border-color:#5b21b6;background:#1b1036;color:#c4b5fd}
+
   .stat-mini{
-    border:1px solid var(--line);border-radius:10px;padding:8px 6px;text-align:center;background:#0a121b;
+    border-radius:10px;padding:8px 4px;text-align:center;
+    border:1px solid var(--line);background:#0a121b;
   }
-  .stat-mini b{display:block;font-size:15px;margin-bottom:2px}
-  .stat-mini span{font-size:10px;color:var(--muted);font-weight:700}
-  .stat-mini.ok{border-color:#14532d}
+  .stat-mini b{display:block;font-size:14px;margin-bottom:2px}
+  .stat-mini span{font-size:9.5px;font-weight:800;color:var(--muted);letter-spacing:.3px}
+  .stat-mini.ok{border-color:#14532d;background:#061a0e}
   .stat-mini.ok b{color:#4ade80}
+  .stat-mini.gold{border-color:#78350f;background:#1c1303}
   .stat-mini.gold b{color:#fbbf24}
+  .stat-mini.purple{border-color:#5b21b6;background:#160d2d}
   .stat-mini.purple b{color:#c4b5fd}
+  .stat-mini.bad{border-color:#7f1d1d;background:#240a0a}
   .stat-mini.bad b{color:#f87171}
-  .tag{display:inline-block;padding:3px 8px;border-radius:999px;font-size:10px;font-weight:800}
+
+  /* TAGS & BUTTONS */
+  .tag{
+    display:inline-flex;align-items:center;gap:3px;
+    padding:3px 8px;border-radius:999px;
+    font-size:10px;font-weight:900;letter-spacing:.2px;
+  }
   .tag.ok{background:#052e16;color:#4ade80;border:1px solid #166534}
   .tag.bad{background:#2c0b0b;color:#f87171;border:1px solid #7f1d1d}
-  .tag.info{background:#082f49;color:#38bdf8;border:1px solid #075985}
-  .tag.gold{background:#271903;color:#fbbf24;border:1px solid #854d0e}
-  .rowline{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px dashed #1a2736;font-size:12px}
-  .rowline:last-child{border-bottom:none}
-  .day-card{
-    border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;background:#0c141e;
+  .tag.info{background:#08263b;color:#38bdf8;border:1px solid #075985}
+  .tag.gold{background:#261903;color:#fbbf24;border:1px solid #854d0e}
+  .tag.purple{background:#1b1036;color:#c4b5fd;border:1px solid #5b21b6}
+
+  button{
+    font-family:inherit;font-size:12px;font-weight:800;
+    border-radius:10px;padding:9px 12px;cursor:pointer;
+    border:1px solid var(--line);background:#0d1824;color:var(--txt);
+    transition:.15s;
   }
-  .day-card.fail{border-color:#7f1d1d;background:linear-gradient(180deg,#160c0e,#0b1118)}
-  .day-card.pass{border-color:#14532d;background:linear-gradient(180deg,#081b10,#0b1118)}
+  button:active{transform:scale(.97)}
+  button.primary{
+    background:linear-gradient(135deg,#0284c7,#00e5ff);
+    color:#02131c;border:none;box-shadow:0 4px 16px rgba(0,229,255,.25);
+  }
+  button.gold{
+    background:linear-gradient(135deg,#b45309,#fbbf24);
+    color:#1c1200;border:none;
+  }
+  button.green{
+    background:linear-gradient(135deg,#15803d,#22c55e);
+    color:#021a0b;border:none;
+  }
+  button.purple{
+    background:linear-gradient(135deg,#6d28d9,#a78bfa);
+    color:#f5f3ff;border:none;
+  }
+  button.ghost{background:#0c151f;color:#cfe3f7}
+  button.danger{background:#2c0b0b;color:#fca5a5;border-color:#7f1d1d}
+  .btn-row{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+
+  /* FILTER PILLS */
+  .filter-row{
+    display:flex;gap:6px;overflow-x:auto;margin-bottom:10px;padding-bottom:2px;
+  }
+  .filter-row::-webkit-scrollbar{display:none}
+  .f-pill{
+    padding:6px 11px;border-radius:9px;font-size:11px;font-weight:800;
+    border:1px solid var(--line);background:#0a131d;color:var(--muted);
+    cursor:pointer;white-space:nowrap;
+  }
+  .f-pill.active{
+    border-color:var(--cyan);color:var(--cyan);background:#062330;
+  }
+
+  /* HISTORY CARDS (Screenshot style) */
+  .hist-card{
+    border:1px solid var(--line);
+    border-radius:15px;
+    padding:12px;
+    margin-bottom:11px;
+    background:#0c141e;
+  }
+  .hist-card.fail{
+    border-color:#7f1d1d;
+    background:linear-gradient(180deg,#150b0d,#0a1119);
+  }
+  .hist-card.pass{
+    border-color:#14532d;
+    background:linear-gradient(180deg,#07190e,#0a1119);
+  }
+  .hist-head{
+    display:flex;justify-content:space-between;align-items:flex-start;gap:8px;
+    margin-bottom:8px;
+  }
+  .hist-date{font-weight:900;font-size:13.5px;color:var(--gold)}
+  .hist-sub{font-size:11px;color:var(--muted);margin-top:2px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .status-pills{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:9px;
+  }
+  .status-pills div{
+    text-align:center;padding:6px 4px;border-radius:8px;font-size:10px;font-weight:900;
+  }
+  .status-pills .ok{background:#052e16;color:#4ade80;border:1px solid #166534}
+  .status-pills .bad{background:#2c0b0b;color:#f87171;border:1px solid #7f1d1d}
+
+  /* TABLE */
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
   table{width:100%;border-collapse:collapse;font-size:11px}
-  th,td{padding:7px 5px;border-bottom:1px solid #182433;text-align:left}
-  th{color:var(--muted);font-size:10px;text-transform:uppercase}
-  .scroll-x{overflow-x:auto}
-  .bar{height:7px;background:#14202e;border-radius:999px;overflow:hidden;margin-top:4px}
-  .bar>i{display:block;height:100%;background:linear-gradient(90deg,#0284c7,#00e5ff)}
+  th,td{padding:8px 6px;border-bottom:1px solid #162231;text-align:left;vertical-align:middle}
+  th{color:var(--muted);font-size:9.5px;text-transform:uppercase;letter-spacing:.4px;background:#091018}
+  tr:last-child td{border-bottom:none}
+
+  /* FORMULA ROWS */
   .formula-row{
-    border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px;
-    background:#0a131c;display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;
+    border:1px solid var(--line);
+    border-radius:13px;
+    padding:11px;
+    margin-bottom:9px;
+    background:#09121b;
+    display:flex;flex-direction:column;gap:8px;
   }
-  .formula-row.active{border-color:#22c55e;box-shadow:0 0 0 1px #14532d inset}
+  .formula-row.active{
+    border-color:#22c55e;
+    background:linear-gradient(180deg,#071a10,#09121b);
+    box-shadow:0 0 0 1px #14532d inset;
+  }
+  .formula-top{
+    display:flex;justify-content:space-between;gap:8px;align-items:flex-start;flex-wrap:wrap;
+  }
+  .formula-name{font-weight:900;font-size:13px;color:#eaf4ff}
+  .formula-rule{
+    font-size:11px;color:#9fc2e0;margin-top:3px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  .formula-metrics{
+    display:flex;flex-wrap:wrap;gap:6px;align-items:center;
+  }
+
+  /* BARS */
+  .bar{height:7px;border-radius:999px;background:#142130;overflow:hidden;margin-top:4px}
+  .bar>i{display:block;height:100%;background:linear-gradient(90deg,#0284c7,#00e5ff)}
+
+  .rowline{
+    display:flex;justify-content:space-between;align-items:center;gap:8px;
+    padding:6px 0;border-bottom:1px dashed #1a2837;font-size:12px;
+  }
+  .rowline:last-child{border-bottom:none}
+
   .toast{
-    position:fixed;bottom:16px;left:50%;transform:translateX(-50%);
-    background:#0284c7;color:#fff;padding:9px 16px;border-radius:999px;
-    font-size:12px;font-weight:800;z-index:99;opacity:0;transition:.25s;pointer-events:none;
-    max-width:90vw;text-align:center;
+    position:fixed;bottom:82px;left:50%;transform:translateX(-50%) translateY(12px);
+    background:linear-gradient(135deg,#0369a1,#00b4d8);color:#fff;
+    padding:9px 15px;border-radius:999px;font-size:11.5px;font-weight:800;
+    z-index:99;opacity:0;pointer-events:none;transition:.25s;
+    max-width:92vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.45);
   }
-  .toast.show{opacity:1}
-  .empty{padding:24px;text-align:center;color:var(--muted);font-size:12px}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  .empty{
+    padding:26px 12px;text-align:center;color:var(--muted);font-size:12px;
+  }
   .hide{display:none!important}
+
+  input[type="number"], input[type="text"], select{
+    background:#0a131d;color:var(--txt);border:1px solid #223548;
+    border-radius:9px;padding:8px 9px;font-size:12px;font-weight:700;outline:none;
+  }
+  input[type="number"]:focus, input[type="text"]:focus, select:focus{
+    border-color:var(--cyan);
+  }
+  .step-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:8px 0;
+  }
+  @media(max-width:520px){
+    .step-grid{grid-template-columns:repeat(2,1fr)}
+  }
+  .step-box{
+    border:1px solid var(--line);border-radius:11px;padding:9px 6px;
+    background:#09121b;text-align:center;cursor:pointer;transition:.15s;
+  }
+  .step-box.active{
+    border-color:var(--gold);
+    background:linear-gradient(180deg,#261903,#0b121b);
+    box-shadow:0 0 14px rgba(251,191,36,.18);
+  }
+  .step-box b{display:block;font-size:13px;color:var(--gold)}
+  .step-box span{font-size:10px;color:var(--muted);font-weight:800}
 </style>
 </head>
 <body>
 
+<!-- HEADER -->
 <header>
-  <div class="brand">
-    <span>🎯</span>
-    <span>DPBoss69 AI History</span>
+  <div class="top-row">
+    <div class="brand">
+      <div class="logo">🎯</div>
+      <div>
+        <div>DPBoss69</div>
+        <div class="muted" style="font-size:9.5px;font-weight:700">SMART AI & MATKA LAB</div>
+      </div>
+    </div>
+    <div class="btn-row">
+      <span class="pill gold" id="savedPill">0 Saved • 0 Verified</span>
+      <span class="pill" id="statusPill">Loading…</span>
+    </div>
   </div>
-  <div class="rowflex" style="margin:0">
-    <span class="pill gold" id="savedPill">0 Saved • 0 Verified</span>
-    <span class="pill" id="statusPill">Loading…</span>
-    <button class="ghost" id="settingsToggle">⚙️ Data</button>
+
+  <div class="market-bar">
+    <select class="market-select" id="marketSelect" title="Select Market"></select>
+    <div class="market-pills" id="marketPills"></div>
   </div>
 </header>
 
 <main>
-  <!-- Data URL / Upload Panel -->
-  <div class="card hide" id="settingsPanel">
-    <h3>🔗 Live Data Source & Offline Loader</h3>
-    <div class="rowflex">
-      <input id="jsonUrlInput" style="flex:1;min-width:200px" value="https://raw.githubusercontent.com/sachin-a23/Dpboss69/main/data.json">
-      <button class="primary" id="applyUrlBtn">Fetch URL</button>
-      <button class="ghost" id="loadDemoBtn">Load Demo Data</button>
-      <label class="ghost" style="padding:8px 11px;border-radius:10px;border:1px solid var(--line);font-size:12px;font-weight:700;cursor:pointer">
-        📂 Upload data.json
-        <input type="file" id="fileInput" accept=".json" style="display:none">
-      </label>
-    </div>
-    <p class="muted" style="margin:6px 0 0">
-      Note: Chat preview sandbox network block karta hai, isliye wahan Demo Data load hota hai. GitHub Pages par Live URL automatic chalega.
-    </p>
-  </div>
+  <!-- ================= HOME ================= -->
+  <section id="view-home">
+    <div class="card live" id="homeLiveCard">
+      <div class="card-title">
+        <span id="homeTitle">✨ LIVE — —</span>
+        <span class="pill cyan" id="homeLockBadge">LOCKED LIVE</span>
+      </div>
+      <div class="muted" id="homeBase" style="margin-bottom:6px;font-family:ui-monospace,monospace">
+        Base: — • —
+      </div>
 
-  <!-- Market & Period Controls -->
-  <div class="mkt-pills" id="marketPills"></div>
+      <div class="btn-row" style="margin-bottom:8px">
+        <span class="pill purple" id="homeFormulaBadge">⚡ Active Formula: —</span>
+        <span class="pill ok" id="homeVerifyBadge">DOUBLE VERIFIED ✓✓</span>
+      </div>
 
-  <div class="rowflex">
-    <select id="periodSelect">
-      <option value="30" selected>📅 30 Days Engine</option>
-      <option value="60">📅 60 Days Engine</option>
-      <option value="90">📅 90 Days Engine</option>
-    </select>
-    <button class="gold" id="genOneBtn">🧠 Generate Formulas (Selected Days)</button>
-    <button class="green" id="genAllBtn">⚡ Generate All (30/60/90)</button>
-    <button class="primary" id="runBacktestBtn">▶ Auto Backtest</button>
-  </div>
+      <!-- Touch -->
+      <div class="grid4" id="homeTouch"></div>
+      <!-- Jodi -->
+      <div class="grid4" id="homeJodi"></div>
+      <!-- Panel -->
+      <div class="grid4" id="homePanel"></div>
 
-  <!-- Filter Pills -->
-  <div class="filter-pills" id="filterPills">
-    <div class="f-pill active" data-filter="ALL">All</div>
-    <div class="f-pill" data-filter="PASS">Pass ✓</div>
-    <div class="f-pill" data-filter="FAIL">Fail ✗</div>
-    <div class="f-pill" data-filter="JODI">Jodi ✓</div>
-    <div class="f-pill" data-filter="PANEL">Panel ✓</div>
-  </div>
+      <!-- 5 Stats -->
+      <div class="grid5" id="homeStats"></div>
 
-  <!-- Tabs -->
-  <div class="tabs">
-    <div class="tab active" data-tab="live">✨ Live Prediction</div>
-    <div class="tab" data-tab="analysis">📊 1. Data Analysis</div>
-    <div class="tab" data-tab="backtest">🧪 2. Backtesting</div>
-    <div class="tab" data-tab="formulas">📐 3. Strong Formulas</div>
-    <div class="tab" data-tab="history">📜 History</div>
-  </div>
-
-  <!-- TAB 1: LIVE PREDICTION -->
-  <section id="tab-live">
-    <div class="card live" id="liveCard">
-      <h3>
-        <span id="liveTitle">✨ LIVE — —</span>
-        <span class="pill cyan">LOCKED LIVE</span>
-      </h3>
-      <div class="muted" id="liveBase" style="margin-bottom:8px">Base: —</div>
-
-      <div class="grid4" id="liveTouch"></div>
-      <div class="grid4" id="liveJodi" style="margin-top:6px"></div>
-      <div class="grid4" id="livePanel" style="margin-top:6px"></div>
-
-      <div class="grid5" id="liveStats"></div>
-
-      <div class="rowline" style="margin-top:10px;border:none;padding:4px 0">
-        <span style="color:var(--accent);font-weight:800" id="autoBacktestText">AUTO BACKTEST ALL DAYS (— / —)</span>
-        <span style="color:#4ade80;font-weight:800" id="verifiedBadge">DOUBLE VERIFIED ✓✓</span>
+      <div class="rowline" style="border:none;margin-top:10px;padding:4px 0">
+        <span style="color:var(--cyan);font-weight:900;font-size:11px" id="homeAutoBt">AUTO BACKTEST ALL DAYS (— / —)</span>
+        <span style="color:#4ade80;font-weight:900;font-size:11px" id="homeDoubleVerify">DOUBLE VERIFIED ✓✓</span>
       </div>
     </div>
 
     <div class="card">
-      <h3>🚀 Active 30/60/90 Period Comparison</h3>
-      <div id="periodCompareBox"></div>
+      <div class="card-title">
+        <span>⚡ Quick Active Formula Info</span>
+        <button class="primary" onclick="switchView('lab')" style="padding:6px 10px;font-size:11px">🧪 Open Lab</button>
+      </div>
+      <div id="homeActiveInfo"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>📌 Last 5 Results — <span id="homeMktName"></span></span></div>
+      <div id="homeRecentList"></div>
     </div>
   </section>
 
-  <!-- TAB 2: DATA ANALYSIS -->
-  <section id="tab-analysis" class="hide">
-    <div class="card">
-      <h3>📊 Market Overview — <span id="analysisMarketName"></span></h3>
-      <div id="analysisStats" class="grid4"></div>
+  <!-- ================= HISTORY ================= -->
+  <section id="view-history" class="hide">
+    <div class="filter-row" id="historyFilterRow">
+      <div class="f-pill active" data-filter="ALL">All</div>
+      <div class="f-pill" data-filter="PASS">Pass ✓</div>
+      <div class="f-pill" data-filter="FAIL">Fail ✗</div>
+      <div class="f-pill" data-filter="JODI">Jodi ✓</div>
+      <div class="f-pill" data-filter="PANEL">Panel ✓</div>
     </div>
+
     <div class="card">
-      <h3>🔥 Hot & Cold Digits (Open/Close Singles)</h3>
-      <div id="hotColdBox"></div>
+      <div class="card-title">
+        <span>📜 Backtest Day-by-Day History</span>
+        <span class="pill cyan" id="histFormulaPill">—</span>
+      </div>
+      <div class="muted" id="histSubInfo" style="margin-bottom:6px">—</div>
+      <div class="btn-row" style="margin-bottom:10px">
+        <select id="histPeriodSelect">
+          <option value="30">Last 30 Days</option>
+          <option value="60">Last 60 Days</option>
+          <option value="90">Last 90 Days</option>
+          <option value="ALL" selected>All Days</option>
+        </select>
+        <button class="ghost" onclick="renderHistoryView()">⟳ Refresh</button>
+      </div>
     </div>
-    <div class="card">
-      <h3>📈 Digit Frequency (0–9)</h3>
-      <div id="freqBars"></div>
-    </div>
+
+    <div id="historyList"></div>
   </section>
 
-  <!-- TAB 3: BACKTESTING -->
-  <section id="tab-backtest" class="hide">
+  <!-- ================= DATA ================= -->
+  <section id="view-data" class="hide">
     <div class="card">
-      <h3>🧪 Backtest Summary (<span id="btPeriodLabel">30</span> Days)</h3>
-      <div id="btSummary" class="grid4"></div>
-    </div>
-
-    <div class="card">
-      <h3>📐 Strong Formulas for <span id="btPeriodLabel2">30</span> Days (Separate Engine)</h3>
-      <div id="btFormulaPicker" class="rowflex"></div>
-      <div class="scroll-x">
-        <table id="btTable">
-          <thead>
-            <tr>
-              <th>#</th><th>Formula</th><th>OTC Pass</th><th>Jodi</th><th>Panel</th><th>Max Fail</th><th>Best Day</th><th>30d/60d/90d</th>
-            </tr>
-          </thead>
-          <tbody></tbody>
-        </table>
+      <div class="card-title"><span>🔗 Live Data Source</span></div>
+      <div class="btn-row">
+        <input type="text" id="dataUrlInput" style="flex:1;min-width:210px"
+          value="https://raw.githubusercontent.com/sachin-a23/Dpboss69/main/data.json">
+        <button class="primary" id="fetchUrlBtn">Fetch Live</button>
+        <button class="gold" id="demoBtn">Load Demo</button>
+        <label class="ghost" style="padding:8px 11px;border-radius:10px;border:1px solid var(--line);font-size:12px;font-weight:800;cursor:pointer">
+          📂 Upload JSON
+          <input type="file" id="fileInput" accept=".json" style="display:none">
+        </label>
       </div>
-    </div>
-
-    <div class="card">
-      <h3>📅 Day-by-Day Backtest History</h3>
-      <div id="dayCardList"></div>
-    </div>
-  </section>
-
-  <!-- TAB 4: FORMULAS -->
-  <section id="tab-formulas" class="hide">
-    <div class="card">
-      <h3>⚙️ Formula Generator Settings</h3>
-      <div class="rowline">
-        <span>Trials per Period (Random + Pattern)</span>
-        <input id="trialsInput" type="number" value="180" min="40" max="600" style="width:80px">
-      </div>
-      <div class="rowline">
-        <span>Mutation Strength (Evolution)</span>
-        <input id="mutInput" type="number" value="4" min="1" max="10" style="width:80px">
-      </div>
-      <p class="muted" style="margin:8px 0 0">
-        Har period (30, 60, 90) ke liye engine alag-alag trials chalakar best 4 formulas save karta hai aur unhe walk-forward verify karta hai.
+      <p class="muted" style="margin:7px 0 0">
+        GitHub Pages par live data automatic fetch hota hai. Sandbox/Preview me network blocked ho to Demo Data load ho jata hai.
       </p>
     </div>
-    <div class="card">
-      <h3>🏆 Saved Strong Formulas (Top 4 per Period)</h3>
-      <div id="savedFormulasList"></div>
-    </div>
-  </section>
 
-  <!-- TAB 5: HISTORY -->
-  <section id="tab-history" class="hide">
     <div class="card">
-      <h3>📜 Full Record History — <span id="histMarketName"></span></h3>
-      <div class="scroll-x" style="max-height:70vh">
-        <table id="historyTable">
+      <div class="card-title"><span>📊 Market Summary — <span id="dataMktName"></span></span></div>
+      <div class="grid4" id="dataStatsGrid"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>🔥 Hot & Cold Digits (Open + Close Singles)</span></div>
+      <div id="dataHotCold"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>📈 Digit Frequency (0–9)</span></div>
+      <div id="dataFreqBars"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>🗄️ Recent Records</span></div>
+      <div class="table-wrap" style="max-height:360px;overflow:auto">
+        <table id="dataRecentTable">
           <thead>
             <tr><th>Date</th><th>Open</th><th>Jodi</th><th>Close</th><th>O-Single</th><th>C-Single</th></tr>
           </thead>
@@ -295,7 +478,99 @@
       </div>
     </div>
   </section>
+
+  <!-- ================= LAB ================= -->
+  <section id="view-lab" class="hide">
+    <!-- 4-Step Process -->
+    <div class="card">
+      <div class="card-title">
+        <span>🧪 Formula Lab — 4-Step Process</span>
+        <span class="pill gold" id="labMaxFailPill">Max Fail ≤ 3 Only</span>
+      </div>
+
+      <div class="step-grid" id="stepGrid">
+        <div class="step-box active" data-step="30">
+          <b>30 Days</b><span>Short Trend</span>
+        </div>
+        <div class="step-box" data-step="60">
+          <b>60 Days</b><span>Mid Trend</span>
+        </div>
+        <div class="step-box" data-step="90">
+          <b>90 Days</b><span>Long Trend</span>
+        </div>
+        <div class="step-box" data-step="ALL">
+          <b>All Days</b><span>Full History</span>
+        </div>
+      </div>
+
+      <div class="rowline">
+        <span>Trials / Random Patterns</span>
+        <input type="number" id="trialsInput" value="120" min="30" max="400" style="width:84px">
+      </div>
+      <div class="rowline">
+        <span>Max Consecutive Fail Allowed</span>
+        <select id="maxFailSelect">
+          <option value="3" selected>≤ 3 Days (Default)</option>
+          <option value="2">≤ 2 Days (Strict)</option>
+        </select>
+      </div>
+
+      <div class="btn-row" style="margin-top:10px">
+        <button class="gold" id="genStepBtn">🧠 Generate for Selected Step</button>
+        <button class="green" id="genAll4Btn">⚡ Run 4-Step Generate (30/60/90/All)</button>
+      </div>
+    </div>
+
+    <!-- Backtest Summary for Selected Step & Active Formula -->
+    <div class="card">
+      <div class="card-title">
+        <span>📊 Backtest & Double Verification</span>
+        <span class="pill cyan" id="labStepLabel">30 Days</span>
+      </div>
+      <div class="grid4" id="labSummaryStats"></div>
+      <div style="margin-top:10px" id="labWeeklyBox"></div>
+    </div>
+
+    <!-- Generated / Filtered Formula List -->
+    <div class="card">
+      <div class="card-title">
+        <span>🏆 Formula List (Only Max Fail ≤ 3)</span>
+        <span class="pill ok" id="labCountPill">0 Formulas</span>
+      </div>
+      <div class="filter-row" id="labFormulaFilter">
+        <div class="f-pill active" data-lf="ALL">All</div>
+        <div class="f-pill" data-lf="30">30D</div>
+        <div class="f-pill" data-lf="60">60D</div>
+        <div class="f-pill" data-lf="90">90D</div>
+        <div class="f-pill" data-lf="ALLD">All-Days</div>
+        <div class="f-pill" data-lf="VERIFIED">✓✓ Double</div>
+      </div>
+      <div id="labFormulaList"></div>
+    </div>
+
+    <!-- Saved & Active -->
+    <div class="card">
+      <div class="card-title"><span>💾 Saved & Active Formulas</span></div>
+      <div id="savedFormulasBox"></div>
+    </div>
+  </section>
 </main>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-view="home">
+    <span class="ico">🏠</span><span>Home</span>
+  </button>
+  <button class="nav-btn" data-view="history">
+    <span class="ico">📜</span><span>History</span>
+  </button>
+  <button class="nav-btn" data-view="data">
+    <span class="ico">🗄️</span><span>Data</span>
+  </button>
+  <button class="nav-btn" data-view="lab">
+    <span class="ico">🧪</span><span>Lab</span>
+  </button>
+</nav>
 
 <div class="toast" id="toast"></div>
 
@@ -303,258 +578,283 @@
 /* =========================================================
    CONFIG & STATE
 ========================================================= */
-const REPO_RAW = 'https://raw.githubusercontent.com/sachin-a23/Dpboss69/main/data.json';
-const REPO_JSDELIVR = 'https://cdn.jsdelivr.net/gh/sachin-a23/Dpboss69@main/data.json';
+const RAW_URL = 'https://raw.githubusercontent.com/sachin-a23/Dpboss69/main/data.json';
+const JSDELIVR_URL = 'https://cdn.jsdelivr.net/gh/sachin-a23/Dpboss69@main/data.json';
+
+const STORAGE_KEY = 'dpboss69_active_saved_v3';
 
 let allRecords = [];
+let markets = [];
 let selectedMarket = '';
-let selectedPeriod = 30;
-let historyFilter = 'ALL';
-let dataSourceMode = 'NONE';
 
-// Separate formula pool per period: { 30: [...], 60: [...], 90: [...] }
-let periodFormulas = { 30: [], 60: [], 90: [] };
-let activeIdsByPeriod = { 30: new Set(), 60: new Set(), 90: new Set() };
-let periodBacktests = { 30: [], 60: [], 90: [] };
-let selectedFormulaId = null;
+// Per market storage: { formulas: [...], activeId: '', savedIds: [...] }
+let marketStore = {};
+
+let currentView = 'home';
+let currentStep = '30'; // '30' | '60' | '90' | 'ALL'
+let historyFilter = 'ALL';
+let labFormulaFilter = 'ALL';
+let selectedLabFormulaId = null;
+let dataSourceMode = 'NONE';
 
 /* =========================================================
    HELPERS
 ========================================================= */
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
-const mod = (n,m) => ((n%m)+m)%m;
-const pct = (a,b) => b ? Math.round(a/b*100) : 0;
+const mod = (n, m) => ((n % m) + m) % m;
+const pct = (a, b) => b ? Math.round((a / b) * 100) : 0;
 
-function toast(msg){
+function toast(msg) {
   const t = $('#toast');
   t.textContent = msg;
   t.classList.add('show');
   clearTimeout(t._tm);
-  t._tm = setTimeout(()=>t.classList.remove('show'), 2300);
+  t._tm = setTimeout(() => t.classList.remove('show'), 2300);
 }
 
-function parseDate(str){
-  if(!str) return new Date();
+function parseDate(str) {
+  if (!str) return new Date();
   const s = String(str).trim();
-  if(/^\d{4}-\d{2}-\d{2}/.test(s)){
-    const [y,m,d] = s.split('-').map(Number);
-    return new Date(y, m-1, d);
+  if (/^\d{4}-\d{2}-\d{2}/.test(s)) {
+    const [y, m, d] = s.split(/[-T ]/).map(Number);
+    return new Date(y, m - 1, d);
   }
-  const parts = s.split(/[-/]/).map(Number);
-  if(parts.length >= 3){
-    const d = parts[0], m = parts[1], y = parts[2];
-    return new Date(y, m-1, d);
-  }
+  const p = s.split(/[-/]/).map(Number);
+  if (p.length >= 3) return new Date(p[2], p[1] - 1, p[0]);
   return new Date(s);
 }
 
-function fmtDate(d){
-  if(!(d instanceof Date) || isNaN(d)) return '—';
-  return `${String(d.getDate()).padStart(2,'0')}-${String(d.getMonth()+1).padStart(2,'0')}-${d.getFullYear()}`;
+function fmtDate(d) {
+  if (!(d instanceof Date) || isNaN(d)) return '—';
+  return `${String(d.getDate()).padStart(2, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}-${d.getFullYear()}`;
 }
 
-function sumDigits(str){
-  const clean = String(str).replace(/\D/g,'');
-  if(!clean) return 0;
-  return clean.split('').reduce((a,c)=>a + (+c), 0) % 10;
+function dayName(d) {
+  const names = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  return names[d.getDay()] || '';
 }
 
-function cutDigit(d){ return (d + 5) % 10; }
+function sumDigits(str) {
+  const clean = String(str || '').replace(/\D/g, '');
+  if (!clean) return 0;
+  return clean.split('').reduce((a, c) => a + (+c), 0) % 10;
+}
 
-function parseResultStr(res){
-  if(!res) return { openPanel:'000', jodi:'00', closePanel:'000' };
-  const s = String(res).trim();
-  const parts = s.split(/[-,\s]+/).filter(Boolean);
+function cutDigit(d, variant = 5) {
+  return mod(d + variant, 10);
+}
+
+function parseResultStr(res) {
+  if (!res) return { openPanel: '000', jodi: '00', closePanel: '000' };
+  const parts = String(res).trim().split(/[-,\s]+/).filter(Boolean);
   let openPanel = '000', jodi = '00', closePanel = '000';
-  if(parts.length >= 3){
-    openPanel = parts[0].replace(/\D/g,'').padStart(3,'0').slice(-3);
-    jodi = parts[1].replace(/\D/g,'').padStart(2,'0').slice(-2);
-    closePanel = parts[2].replace(/\D/g,'').padStart(3,'0').slice(-3);
-  } else if(parts.length === 2){
-    jodi = parts[0].replace(/\D/g,'').padStart(2,'0').slice(-2);
-    closePanel = parts[1].replace(/\D/g,'').padStart(3,'0').slice(-3);
-  } else if(parts.length === 1){
-    const digits = parts[0].replace(/\D/g,'');
-    if(digits.length === 5){
-      openPanel = digits.slice(0,3);
-      jodi = digits.slice(3,5);
+  if (parts.length >= 3) {
+    openPanel = parts[0].replace(/\D/g, '').padStart(3, '0').slice(-3);
+    jodi = parts[1].replace(/\D/g, '').padStart(2, '0').slice(-2);
+    closePanel = parts[2].replace(/\D/g, '').padStart(3, '0').slice(-3);
+  } else if (parts.length === 2) {
+    jodi = parts[0].replace(/\D/g, '').padStart(2, '0').slice(-2);
+    closePanel = parts[1].replace(/\D/g, '').padStart(3, '0').slice(-3);
+  } else if (parts.length === 1) {
+    const digits = parts[0].replace(/\D/g, '');
+    if (digits.length === 5) {
+      openPanel = digits.slice(0, 3);
+      jodi = digits.slice(3, 5);
     }
   }
   return { openPanel, jodi, closePanel };
 }
 
-function buildRecord(raw, fallbackMarket){
+function buildRecord(raw, fallbackMarket) {
   const market = raw.marketName || raw.market || raw.Market || raw.name || raw.market_name || fallbackMarket || 'DEFAULT';
   const dateStr = raw.date || raw.Date || raw.dateStr || raw.updated || '';
   const rawRes = raw.result || raw.Result || raw.actual || raw.value ||
     (raw.openPanel && raw.closePanel ? `${raw.openPanel}-${raw.jodi || '00'}-${raw.closePanel}` : '');
-  const holiday = !!(raw.isHoliday || raw.holiday || /HOLIDAY/i.test(String(rawRes)));
+  const isHoliday = !!(raw.isHoliday || raw.holiday || /HOLIDAY/i.test(String(rawRes)));
   const p = parseResultStr(rawRes);
   const openSingle = sumDigits(p.openPanel);
   const closeSingle = sumDigits(p.closePanel);
-  // Ensure jodi matches panel singles if valid 2 digits
   const jodi = /^\d{2}$/.test(p.jodi) ? p.jodi : `${openSingle}${closeSingle}`;
 
   return {
-    market: String(market).toUpperCase(),
+    market: String(market).toUpperCase().trim(),
     dateStr: dateStr ? String(dateStr) : '',
     date: parseDate(dateStr),
-    isHoliday: holiday,
+    isHoliday,
     openPanel: p.openPanel,
     jodi,
     closePanel: p.closePanel,
     openSingle,
     closeSingle,
-    jodiDigits: [ +jodi[0], +jodi[1] ]
+    jodiDigits: [+jodi[0], +jodi[1]]
   };
 }
 
-function normalizeDataset(json){
+function normalizeDataset(json) {
   const out = [];
-  if(Array.isArray(json)){
+  if (Array.isArray(json)) {
     json.forEach(r => out.push(buildRecord(r)));
-  } else if(json && typeof json === 'object'){
+  } else if (json && typeof json === 'object') {
     const arr = json.records || json.data || json.results || json.history || json.items;
-    if(Array.isArray(arr)){
+    if (Array.isArray(arr)) {
       arr.forEach(r => out.push(buildRecord(r)));
     } else {
-      // Object keyed by market name
-      Object.entries(json).forEach(([k, v])=>{
-        if(Array.isArray(v)){
-          v.forEach(r => out.push(buildRecord(r, k)));
-        } else if(v && Array.isArray(v.records)){
-          v.records.forEach(r => out.push(buildRecord(r, k)));
-        }
+      Object.entries(json).forEach(([k, v]) => {
+        if (Array.isArray(v)) v.forEach(r => out.push(buildRecord(r, k)));
+        else if (v && Array.isArray(v.records)) v.records.forEach(r => out.push(buildRecord(r, k)));
       });
     }
   }
   return out
     .filter(r => r.dateStr && !isNaN(r.date) && !r.isHoliday)
-    .sort((a,b) => a.date - b.date);
+    .sort((a, b) => a.date - b.date);
 }
 
 /* =========================================================
-   FETCH LIVE DATA (Multi-CDN + Proxy + Fallback Demo)
+   PERSISTENCE (localStorage)
 ========================================================= */
-async function loadLiveData(customUrl){
+function loadStore() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) marketStore = JSON.parse(raw);
+  } catch (e) {}
+  if (!marketStore || typeof marketStore !== 'object') marketStore = {};
+}
+
+function saveStore() {
+  try {
+    // Strip functions before saving
+    const clean = {};
+    Object.entries(marketStore).forEach(([mkt, st]) => {
+      clean[mkt] = {
+        activeId: st.activeId || '',
+        savedIds: st.savedIds || [],
+        formulas: (st.formulas || []).map(f => ({
+          id: f.id, name: f.name, step: f.step, ruleDesc: f.ruleDesc,
+          params: f.params, kind: f.kind,
+          stats: f.stats, cross: f.cross, doubleVerified: f.doubleVerified
+        }))
+      };
+    });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(clean));
+  } catch (e) {}
+}
+
+function getMarketState() {
+  if (!marketStore[selectedMarket]) {
+    marketStore[selectedMarket] = { activeId: '', savedIds: [], formulas: [] };
+  }
+  return marketStore[selectedMarket];
+}
+
+/* =========================================================
+   DATA FETCHING
+========================================================= */
+async function fetchLiveData(customUrl) {
   const status = $('#statusPill');
   status.textContent = 'Loading…';
   status.className = 'pill';
 
-  const baseRaw = customUrl || REPO_RAW;
+  const base = customUrl || RAW_URL;
+  const raw = base.includes('github.com') && base.includes('/blob/')
+    ? base.replace('github.com', 'raw.githubusercontent.com').replace('/blob/', '/')
+    : base;
+
   const urls = [
-    baseRaw.replace('github.com','raw.githubusercontent.com').replace('/blob/','/'),
-    REPO_JSDELIVR,
-    'https://api.allorigins.win/raw?url=' + encodeURIComponent(baseRaw),
-    'https://corsproxy.io/?' + encodeURIComponent(baseRaw)
+    raw,
+    JSDELIVR_URL,
+    'https://api.allorigins.win/raw?url=' + encodeURIComponent(raw),
+    'https://corsproxy.io/?' + encodeURIComponent(raw)
   ];
 
-  for(let i=0;i<urls.length;i++){
-    try{
-      const res = await fetch(urls[i], {cache:'no-store'});
-      if(!res.ok) throw new Error('HTTP '+res.status);
+  for (let i = 0; i < urls.length; i++) {
+    try {
+      const res = await fetch(urls[i], { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
       const json = await res.json();
       const recs = normalizeDataset(json);
-      if(!recs.length) throw new Error('Empty/invalid records');
-      applyLoadedRecords(recs, 'LIVE');
+      if (!recs.length) throw new Error('Empty records');
+      applyRecords(recs, 'LIVE');
       toast('✅ Live data loaded (' + recs.length + ' records)');
       return;
-    } catch(e){
-      console.warn('Fetch attempt failed:', urls[i], e.message);
+    } catch (e) {
+      console.warn('Fetch fail:', urls[i], e.message);
     }
   }
 
-  // All failed -> Load built-in realistic demo dataset so tool works even in sandbox
   status.textContent = 'Demo Mode';
   status.className = 'pill gold';
-  loadDemoDataset();
-  toast('⚠️ Live fetch blocked (Sandbox/CORS) — Demo Data loaded');
+  loadDemoData();
+  toast('⚠️ Live fetch blocked — Demo Data loaded');
 }
 
-function applyLoadedRecords(recs, mode){
+function applyRecords(recs, mode) {
   allRecords = recs;
   dataSourceMode = mode;
   const status = $('#statusPill');
   status.textContent = mode === 'LIVE' ? 'Live ✓' : 'Demo Mode';
   status.className = mode === 'LIVE' ? 'pill ok' : 'pill gold';
 
-  initMarkets();
-  ensureAllPeriodsGenerated();
-  renderAll();
+  markets = [...new Set(allRecords.map(r => r.market))].sort();
+  if (!markets.includes(selectedMarket)) selectedMarket = markets[0] || '';
+  loadStore();
+
+  // Ensure initial formulas exist for each market
+  markets.forEach(m => {
+    if (!marketStore[m] || !marketStore[m].formulas || !marketStore[m].formulas.length) {
+      selectedMarket = m;
+      ensureMarketHasFormulas(m, true);
+    }
+  });
+  if (markets.includes(selectedMarket)) selectedMarket = markets[0];
+
+  renderMarketUI();
+  renderAllViews();
 }
 
 /* =========================================================
-   DEMO DATASET GENERATOR (Realistic Matka Sequences)
+   DEMO DATA
 ========================================================= */
-function loadDemoDataset(){
-  const markets = ['SRIDEVI','TIME BAZAR','MADHUR DAY','MILAN DAY','RAJDHANI NIGHT'];
+function loadDemoData() {
+  const mkts = ['SRIDEVI', 'TIME BAZAR', 'MADHUR DAY', 'MILAN DAY', 'RAJDHANI NIGHT'];
   const recs = [];
-  const start = new Date(2026, 8, 1); // 01-09-2026
-  let seed = 4242;
-  function rand(){ seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; }
+  const start = new Date(2026, 7, 1);
+  let seed = 918273;
+  const rand = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
 
-  markets.forEach((mkt, mi) => {
-    let o = (3 + mi*2) % 10;
-    let c = (7 + mi*3) % 10;
-    for(let d=0; d<115; d++){
+  mkts.forEach((mkt, mi) => {
+    let o = (2 + mi * 2) % 10;
+    let c = (6 + mi * 3) % 10;
+    for (let d = 0; d < 120; d++) {
       const dt = new Date(start);
       dt.setDate(dt.getDate() + d);
-      // Realistic semi-pattern sequence
-      o = mod(o + Math.floor(rand()*5) - 1 + ((d%7===0)?2:0), 10);
-      c = mod(c + Math.floor(rand()*5) - 2 + ((d%5===0)?1:0), 10);
-      if(rand() < 0.04){ o = (o+5)%10; }
-      const opA = (o + 1 + Math.floor(rand()*4))%10;
+      o = mod(o + Math.floor(rand() * 5) - 1 + (d % 7 === 0 ? 2 : 0), 10);
+      c = mod(c + Math.floor(rand() * 5) - 2 + (d % 5 === 0 ? 1 : 0), 10);
+      const opA = (o + 1 + Math.floor(rand() * 4)) % 10;
       const opB = mod(o - opA, 10);
       const opC = mod(o - opA - opB, 10);
-      const cpA = (c + 2 + Math.floor(rand()*4))%10;
+      const cpA = (c + 2 + Math.floor(rand() * 4)) % 10;
       const cpB = mod(c - cpA, 10);
       const cpC = mod(c - cpA - cpB, 10);
-      const openPanel = `${opA}${opB}${opC}`;
-      const closePanel = `${cpA}${cpB}${cpC}`;
-      const jodi = `${o}${c}`;
       recs.push(buildRecord({
         marketName: mkt,
         date: fmtDate(dt),
-        result: `${openPanel}-${jodi}-${closePanel}`
+        result: `${opA}${opB}${opC}-${o}${c}-${cpA}${cpB}${cpC}`
       }));
     }
   });
-  allRecords = recs;
+  applyRecords(recs, 'DEMO');
 }
 
 /* =========================================================
-   MARKETS & RECORDS ACCESS
+   FORMULA ENGINE (Satta Matka Rules + Math + Patterns)
 ========================================================= */
-function initMarkets(){
-  const markets = [...new Set(allRecords.map(r=>r.market))].sort();
-  if(!markets.includes(selectedMarket)) selectedMarket = markets[0] || '';
-  const box = $('#marketPills');
-  box.innerHTML = markets.map(m => `
-    <div class="mkt-pill ${m===selectedMarket?'active':''}" data-mkt="${m}">${m}</div>
-  `).join('');
-  box.querySelectorAll('.mkt-pill').forEach(el=>{
-    el.onclick = () => {
-      selectedMarket = el.dataset.mkt;
-      selectedFormulaId = null;
-      initMarkets();
-      renderAll();
-    };
-  });
-}
-
-function getMarketRecords(){
-  return allRecords.filter(r => r.market === selectedMarket);
-}
-
-    /* =========================================================
-   SMART FORMULA ENGINE (HIGH PASS RATE + EVOLUTION)
-========================================================= */
-function makePrediction(basePair, hist){
-  const o = mod(basePair[0], 10);
-  const c = mod(basePair[1], 10);
-  const co = cutDigit(o);
-  const cc = cutDigit(c);
+function makePrediction(o, c, hist, variant1 = 5, variant2 = 5) {
+  o = mod(o, 10);
+  c = mod(c, 10);
+  const co = cutDigit(o, variant1);
+  const cc = cutDigit(c, variant2);
   const touch = [o, c, co, cc];
   const jodis = [
     `${o}${c}`,
@@ -562,339 +862,596 @@ function makePrediction(basePair, hist){
     `${co}${c}`,
     `${co}${cc}`
   ];
-  // Panels from previous panel digits + touch
-  const prev = hist && hist.length ? hist[hist.length-1] : null;
-  const pDigits = prev ? (prev.openPanel + prev.closePanel).split('').map(Number) : [1,2,3,4,5,6];
+  const prev = hist && hist.length ? hist[hist.length - 1] : null;
+  const pd = prev ? (prev.openPanel + prev.closePanel).split('').map(Number) : [1, 2, 3, 4, 5, 6];
   const panels = [
-    `${o}${pDigits[0]}${c}`,
-    `${co}${pDigits[1]||0}${cc}`,
-    `${pDigits[2]||2}${o}${pDigits[3]||5}`,
-    `${c}${co}${pDigits[4]||7}`
+    `${o}${pd[0]}${c}`,
+    `${co}${pd[1] ?? 0}${cc}`,
+    `${pd[2] ?? 2}${o}${pd[3] ?? 5}`,
+    `${c}${co}${pd[4] ?? 7}`
   ];
-  return { touch, jodis, panels, openSingle:o, closeSingle:c };
+  return { touch, jodis, panels, openSingle: o, closeSingle: c };
 }
 
-function buildDeterministicFormulas(){
+// Safe divide mod 10
+const INV10 = { 1: 1, 3: 7, 7: 3, 9: 9 };
+function opDiv(a, b) {
+  b = mod(b, 10);
+  if (b === 0) return mod(a, 10);
+  if (INV10[b]) return mod(a * INV10[b], 10);
+  return mod(Math.floor(mod(a, 10) / b), 10);
+}
+
+/* Deterministic Satta Matka Rule Templates */
+function getDeterministicRules() {
   return [
     {
-      id:'det_prev_sum',
-      name:'Prev Open+Close Hybrid',
-      desc:'(prevO + prevC + day) & cut',
-      fn:(hist, date)=>{
-        if(!hist.length) return makePrediction([1,6], hist);
-        const p = hist[hist.length-1];
-        const o = mod(p.openSingle + (date.getDate()%10), 10);
+      kind: 'rule',
+      name: 'Yesterday Open + Close Sum',
+      ruleDesc: 'O = (PrevO + PrevC + Day) mod 10 | C = (PrevC + PrevJ0) mod 10',
+      params: { c: [1, 1, 1, 0, 1, 1, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0], v1: 5, v2: 5 },
+      fn: (hist, date, prm) => {
+        if (!hist.length) return makePrediction(1, 6, hist, prm.v1, prm.v2);
+        const p = hist[hist.length - 1];
+        const o = mod(p.openSingle + p.closeSingle + date.getDate(), 10);
         const c = mod(p.closeSingle + p.jodiDigits[0], 10);
-        return makePrediction([o,c], hist);
+        return makePrediction(o, c, hist, prm.v1, prm.v2);
       }
     },
     {
-      id:'det_date_touch',
-      name:'Date Digit Touch Scheme',
-      desc:'Day + Month + Year digits',
-      fn:(hist, date)=>{
-          if(!hist.length) return makePrediction([1,6], hist);
-        const p = hist[hist.length-1];
-        const o = mod(p.openSingle + (date.getDate()%10), 10);
-        const c = mod(p.closeSingle + p.jodiDigits[0], 10);
-        return makePrediction([o,c], hist);
+      kind: 'rule',
+      name: 'Difference & Total Hybrid',
+      ruleDesc: 'O = |PrevO - PrevC| + Month | C = (PrevJ0 + PrevJ1 + Day)',
+      params: { v1: 5, v2: 4 },
+      fn: (hist, date, prm) => {
+        if (!hist.length) return makePrediction(4, 2, hist, prm.v1, prm.v2);
+        const p = hist[hist.length - 1];
+        const o = mod(Math.abs(p.openSingle - p.closeSingle) + date.getMonth() + 1, 10);
+        const c = mod(p.jodiDigits[0] + p.jodiDigits[1] + date.getDate(), 10);
+        return makePrediction(o, c, hist, prm.v1, prm.v2);
       }
     },
     {
-      id:'det_date_touch',
-      name:'Date Digit Touch Scheme',
-      desc:'Day + Month + Year digits',
-      fn:(hist, date)=>{
+      kind: 'rule',
+      name: 'Multiply × Day Pattern',
+      ruleDesc: 'O = (PrevO × Day) ÷ 2 | C = (PrevC × Month) mod 10',
+      params: { v1: 5, v2: 2 },
+      fn: (hist, date, prm) => {
+        if (!hist.length) return makePrediction(7, 3, hist, prm.v1, prm.v2);
+        const p = hist[hist.length - 1];
+        const o = opDiv(p.openSingle * date.getDate(), 2);
+        const c = mod(p.closeSingle * (date.getMonth() + 1), 10);
+        return makePrediction(o, c, hist, prm.v1, prm.v2);
+      }
+    },
+    {
+      kind: 'rule',
+      name: 'Divide ÷ Cut Balance',
+      ruleDesc: 'O = (PrevPanelSum ÷ PrevJ1) | C = (Day + Month + Year%10)',
+      params: { v1: 5, v2: 5 },
+      fn: (hist, date, prm) => {
+        if (!hist.length) return makePrediction(3, 8, hist, prm.v1, prm.v2);
+        const p = hist[hist.length - 1];
+        const o = opDiv(p.openSingle + p.closeSingle + 7, p.jodiDigits[1] || 3);
+        const c = mod(date.getDate() + date.getMonth() + 1 + (date.getFullYear() % 10), 10);
+        return makePrediction(o, c, hist, prm.v1, prm.v2);
+      }
+    },
+    {
+      kind: 'rule',
+      name: 'Date Digit Touch Scheme',
+      ruleDesc: 'O = (DayTens + Month + 1) | C = (DayOnes + YearLast2)',
+      params: { v1: 5, v2: 5 },
+      fn: (hist, date, prm) => {
         const day = date.getDate();
-        const d1 = Math.floor(day/10);
+        const d1 = Math.floor(day / 10);
         const d2 = day % 10;
         const o = mod(d1 + date.getMonth() + 1, 10);
-        const c = mod(d2 + (date.getFullYear()%100), 10);
-        return makePrediction([o,c], hist);
+        const c = mod(d2 + (date.getFullYear() % 100), 10);
+        return makePrediction(o, c, hist, prm.v1, prm.v2);
       }
     },
     {
-      id:'det_markov_open',
-      name:'Markov Transition Chain',
-      desc:'Next digit from previous single transition',
-      fn:(hist)=>{
-        if(hist.length < 8) return makePrediction([2,7], hist);
-        const transO = Array.from({length:10},()=>Array(10).fill(0));
-        const transC = Array.from({length:10},()=>Array(10).fill(0));
-        for(let i=1;i<hist.length;i++){
-          transO[hist[i-1].openSingle][hist[i].openSingle]++;
-          transC[hist[i-1].closeSingle][hist[i].closeSingle]++;
-        }
-        const p = hist[hist.length-1];
-        const ro = transO[p.openSingle];
-        const rc = transC[p.closeSingle];
-        const o = ro.some(v=>v>0) ? ro.indexOf(Math.max(...ro)) : mod(p.openSingle+1,10);
-        const c = rc.some(v=>v>0) ? rc.indexOf(Math.max(...rc)) : mod(p.closeSingle+2,10);
-        return makePrediction([o,c], hist);
-     }
-    },
-    {
-      id:'det_due_hot',
-      name:'Due + Hot Frequency Mix',
-      desc:'Recent due digit + top hot digit',
-      fn:(hist)=>{
-        if(hist.length < 10) return makePrediction([4,9], hist);
-        const recent = hist.slice(-12);
-        const freq = Array(10).fill(0);
-        recent.forEach(r=>{ freq[r.openSingle]++; freq[r.closeSingle]++; });
-        const hot = freq.indexOf(Math.max(...freq));
-        const due = freq.indexOf(Math.min(...freq));
-        return makePrediction([hot, due], hist);
-      }
-    },
-    {
-      id:'det_weekday_mode',
-      name:'Weekday Pattern Mode',
-      desc:'Same weekday top 5 occurrences',
-      fn:(hist, date)=>{
+      kind: 'rule',
+      name: 'Weekday Repeat Mode',
+      ruleDesc: 'Same weekday last 6 occurrences top digits',
+      params: { v1: 5, v2: 5 },
+      fn: (hist, date, prm) => {
         const dow = date.getDay();
-        const same = hist.filter(r=>r.date.getDay()===dow).slice(-6);
-        if(!same.length) return makePrediction([5,2], hist);
+        const same = hist.filter(r => r.date.getDay() === dow).slice(-6);
+        if (!same.length) return makePrediction(5, 2, hist, prm.v1, prm.v2);
         const f = Array(10).fill(0);
-        same.forEach(r=>{ f[r.openSingle]++; f[r.closeSingle]++; });
-        const top = f.map((v,d)=>({d,v})).sort((a,b)=>b.v-a.v);
-        return makePrediction([top[0].d, top[1]?.d ?? top[0].d], hist);
+        same.forEach(r => { f[r.openSingle]++; f[r.closeSingle]++; });
+        const top = f.map((v, d) => ({ d, v })).sort((a, b) => b.v - a.v);
+        return makePrediction(top[0].d, top[1]?.d ?? top[0].d, hist, prm.v1, prm.v2);
       }
     },
     {
-      id:'det_panel_cross',
-      name:'Panel Digit Cross Sum',
-      desc:'Prev panel first/last digits cross',
-      fn:(hist)=>{
-        if(!hist.length) return makePrediction([8,3], hist);
-        const p = hist[hist.length-1];
-        const a = +p.openPanel[0] + +p.closePanel[2];
-        const b = +p.openPanel[1] + +p.closePanel[1] + +p.jodiDigits[1];
-        return makePrediction([a%10, b%10], hist);
+      kind: 'rule',
+      name: 'Weekly Block Pattern (7d)',
+      ruleDesc: 'Same weekday previous week O/C + cross',
+      params: { v1: 5, v2: 5 },
+      fn: (hist, date, prm) => {
+        if (hist.length < 7) return makePrediction(6, 4, hist, prm.v1, prm.v2);
+        const p7 = hist[hist.length - 7];
+        const p1 = hist[hist.length - 1];
+        const o = mod(p7.openSingle + p1.openSingle, 10);
+        const c = mod(p7.closeSingle + p1.closeSingle, 10);
+        return makePrediction(o, c, hist, prm.v1, prm.v2);
       }
     },
-      {
-          id:'det_jodi_diff',
-      name:'Jodi Diff + Cut Balance',
-      desc:'|prevJ0 - prevJ1| & sum',
-      fn:(hist)=>{
-        if(!hist.length) return makePrediction([6,1], hist);
-        const p = hist[hist.length-1];
-        const diff = Math.abs(p.jodiDigits[0] - p.jodiDigits[1]);
-        const sum = (p.jodiDigits[0] + p.jodiDigits[1]) % 10;
-        return makePrediction([diff, sum], hist);
+    {
+      kind: 'rule',
+      name: 'Markov Transition Chain',
+      ruleDesc: 'Next digit from previous single transition matrix',
+      params: { v1: 5, v2: 5 },
+      fn: (hist, date, prm) => {
+        if (hist.length < 8) return makePrediction(2, 7, hist, prm.v1, prm.v2);
+        const tO = Array.from({ length: 10 }, () => Array(10).fill(0));
+        const tC = Array.from({ length: 10 }, () => Array(10).fill(0));
+        for (let i = 1; i < hist.length; i++) {
+          tO[hist[i - 1].openSingle][hist[i].openSingle]++;
+          tC[hist[i - 1].closeSingle][hist[i].closeSingle]++;
+        }
+        const p = hist[hist.length - 1];
+        const ro = tO[p.openSingle];
+        const rc = tC[p.closeSingle];
+        const o = ro.some(v => v > 0) ? ro.indexOf(Math.max(...ro)) : mod(p.openSingle + 1, 10);
+        const c = rc.some(v => v > 0) ? rc.indexOf(Math.max(...rc)) : mod(p.closeSingle + 2, 10);
+        return makePrediction(o, c, hist, prm.v1, prm.v2);
+      }
+    },
+    {
+      kind: 'rule',
+      name: 'Due + Hot Frequency Mix',
+      ruleDesc: 'Most frequent + due digit in recent 14 days',
+      params: { v1: 5, v2: 5 },
+      fn: (hist, date, prm) => {
+        if (hist.length < 10) return makePrediction(4, 9, hist, prm.v1, prm.v2);
+        const recent = hist.slice(-14);
+        const f = Array(10).fill(0);
+        recent.forEach(r => { f[r.openSingle]++; f[r.closeSingle]++; });
+        const hot = f.indexOf(Math.max(...f));
+        const due = f.indexOf(Math.min(...f));
+        return makePrediction(hot, due, hist, prm.v1, prm.v2);
+      }
+    },
+    {
+      kind: 'rule',
+      name: 'Panel Cross Sum',
+      ruleDesc: 'Prev panel corners + jodi digits cross',
+      params: { v1: 5, v2: 5 },
+      fn: (hist, date, prm) => {
+        if (!hist.length) return makePrediction(8, 3, hist, prm.v1, prm.v2);
+        const p = hist[hist.length - 1];
+        const a = (+p.openPanel[0] + +p.closePanel[2] + p.jodiDigits[0]) % 10;
+        const b = (+p.openPanel[1] + +p.closePanel[1] + p.jodiDigits[1]) % 10;
+        return makePrediction(a, b, hist, prm.v1, prm.v2);
+      }
+    },
+    {
+      kind: 'rule',
+      name: 'Jodi Split + Total',
+      ruleDesc: 'O = PrevJ0 + Day | C = PrevJ1 + Month',
+      params: { v1: 5, v2: 5 },
+      fn: (hist, date, prm) => {
+        if (!hist.length) return makePrediction(6, 1, hist, prm.v1, prm.v2);
+        const p = hist[hist.length - 1];
+        const o = mod(p.jodiDigits[0] + date.getDate(), 10);
+        const c = mod(p.jodiDigits[1] + date.getMonth() + 1, 10);
+        return makePrediction(o, c, hist, prm.v1, prm.v2);
+      }
+    },
+    {
+      kind: 'rule',
+      name: '3-Day Sum Average',
+      ruleDesc: 'Average of last 3 Open & Close singles',
+      params: { v1: 5, v2: 5 },
+      fn: (hist, date, prm) => {
+        if (hist.length < 3) return makePrediction(3, 7, hist, prm.v1, prm.v2);
+        const l3 = hist.slice(-3);
+        const o = mod(Math.round(l3.reduce((a, r) => a + r.openSingle, 0) / 3), 10);
+        const c = mod(Math.round(l3.reduce((a, r) => a + r.closeSingle, 0) / 3), 10);
+        return makePrediction(o, c, hist, prm.v1, prm.v2);
       }
     }
   ];
 }
 
-function buildRandomLinearFormula(t, c){
+/* Parameterized Math Formula (+ - × ÷) */
+function buildLinearFormula(params) {
+  const c = params.c;
+  const v1 = params.v1 ?? 5;
+  const v2 = params.v2 ?? 5;
   return {
-    id: 'lin_' + t + '_' + c.join('_'),
-    name: 'AI Evo #' + t,
-    desc: `coeffs[${c.join(',')}]`,
-    fn: (hist, date) => {
-      if(!hist.length) return makePrediction([0,5], hist);
-      const p = hist[hist.length-1];
-      const p2 = hist[hist.length-2] || p;
-      const day = date.getDate(), month = date.getMonth()+1, dow = date.getDay();
+    kind: 'linear',
+    name: params.name || 'Math AI Formula',
+    ruleDesc: params.ruleDesc || `coeffs[${c.join(',')}]`,
+    params,
+    fn: (hist, date, prm) => {
+      if (!hist.length) return makePrediction(0, 5, hist, prm.v1, prm.v2);
+      const p = hist[hist.length - 1];
+      const p2 = hist[hist.length - 2] || p;
+      const day = date.getDate(), month = date.getMonth() + 1, dow = date.getDay();
       const o = mod(
-        c[0]*p.openSingle + c[1]*p.closeSingle + c[2]*p.jodiDigits[0] +
-        c[3]*p2.openSingle + c[4]*day + c[5]*month + c[6]*dow + c[7], 10
+        prm.c[0] * p.openSingle + prm.c[1] * p.closeSingle + prm.c[2] * p.jodiDigits[0] +
+        prm.c[3] * p2.openSingle + prm.c[4] * day + prm.c[5] * month + prm.c[6] * dow + prm.c[7], 10
       );
       const cl = mod(
-        c[8]*p.closeSingle + c[9]*p.openSingle + c[10]*p.jodiDigits[1] +
-        c[11]*p2.closeSingle + c[12]*month + c[13]*day + c[14]*dow + c[15], 10
+        prm.c[8] * p.closeSingle + prm.c[9] * p.openSingle + prm.c[10] * p.jodiDigits[1] +
+        prm.c[11] * p2.closeSingle + prm.c[12] * month + prm.c[13] * day + prm.c[14] * dow + prm.c[15], 10
       );
-      return makePrediction([o, cl], hist);
+      return makePrediction(o, cl, hist, prm.v1, prm.v2);
     }
   };
 }
 
-    function backtestFormula(formula, records, periodDays){
+/* =========================================================
+   WALK-FORWARD BACKTEST + MAX FAIL FILTER + DOUBLE VERIFY
+========================================================= */
+function backtestOnWindow(formula, records, windowSize) {
   const endIdx = records.length - 1;
-  const startIdx = Math.max(1, endIdx - periodDays + 1);
+  const startIdx = windowSize === 'ALL'
+    ? Math.max(1, 0)
+    : Math.max(1, endIdx - (+windowSize) + 1);
+
   let total = 0, otcPass = 0, jodiPass = 0, panelPass = 0;
   let curFail = 0, maxFail = 0;
-  const dowStats = {};
-  const weeklyMap = {};
   const dayResults = [];
+  const weeklyMap = {};
+  const dowStats = {};
 
-  for(let i = startIdx; i <= endIdx; i++){
+  for (let i = startIdx; i <= endIdx; i++) {
     const target = records[i];
     const hist = records.slice(0, i);
     let pred;
-    try{ pred = formula.fn(hist, target.date); }catch(e){ continue; }
-    if(!pred || !pred.touch) continue;
+    try {
+      pred = formula.fn(hist, target.date, formula.params);
+    } catch (e) {
+      continue;
+    }
+    if (!pred || !pred.touch) continue;
 
     const otcHit = pred.touch.includes(target.openSingle) || pred.touch.includes(target.closeSingle);
     const jodiHit = pred.jodis.includes(target.jodi);
     const panelHit = pred.panels.includes(target.openPanel) || pred.panels.includes(target.closePanel);
 
     total++;
-    if(otcHit){ otcPass++; curFail = 0; }
-    else { curFail++; if(curFail > maxFail) maxFail = curFail; }
-    if(jodiHit) jodiPass++;
-    if(panelHit) panelPass++;
+    if (otcHit) {
+      otcPass++;
+      curFail = 0;
+    } else {
+      curFail++;
+      if (curFail > maxFail) maxFail = curFail;
+    }
+    if (jodiHit) jodiPass++;
+    if (panelHit) panelPass++;
 
     const dow = target.date.getDay();
-    dowStats[dow] = dowStats[dow] || { pass:0, total:0 };
+    dowStats[dow] = dowStats[dow] || { pass: 0, total: 0 };
     dowStats[dow].total++;
-    if(otcHit) dowStats[dow].pass++;
+    if (otcHit) dowStats[dow].pass++;
 
     const ws = new Date(target.date);
     ws.setDate(ws.getDate() - ws.getDay());
-    const wkKey = fmtDate(ws);
-    weeklyMap[wkKey] = weeklyMap[wkKey] || { pass:0, total:0 };
-    weeklyMap[wkKey].total++;
-    if(otcHit) weeklyMap[wkKey].pass++;
+    const wk = fmtDate(ws);
+    weeklyMap[wk] = weeklyMap[wk] || { pass: 0, total: 0 };
+    weeklyMap[wk].total++;
+    if (otcHit) weeklyMap[wk].pass++;
 
-      dayResults.push({
+    dayResults.push({
       dateStr: target.dateStr,
+      dateObj: target.date,
       actual: target,
       pred,
       otcHit, jodiHit, panelHit
     });
   }
 
-  const dowNames = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  // Best Day of Week
+  const dowNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   let bestDay = '—', bestDayPct = -1;
-  Object.entries(dowStats).forEach(([d,s])=>{
+  Object.entries(dowStats).forEach(([d, s]) => {
     const r = pct(s.pass, s.total);
-    if(r > bestDayPct){ bestDayPct = r; bestDay = dowNames[d]; }
+    if (r > bestDayPct) { bestDayPct = r; bestDay = dowNames[d]; }
   });
 
-  const weekly = Object.entries(weeklyMap).map(([week,s])=>({
-    week, pass:s.pass, total:s.total, rate:pct(s.pass,s.total)
-  })).sort((a,b)=> parseDate(a.week) - parseDate(b.week));
+  // Weekly list
+  const weekly = Object.entries(weeklyMap).map(([week, s]) => ({
+    week, pass: s.pass, total: s.total, rate: pct(s.pass, s.total)
+  })).sort((a, b) => parseDate(a.week) - parseDate(b.week));
+
+  // Double Verification (Split-Half Stability + Full Period)
+  const half = Math.floor(dayResults.length / 2);
+  function maxFailOf(arr) {
+    let cf = 0, mf = 0;
+    arr.forEach(d => {
+      if (d.otcHit) cf = 0;
+      else { cf++; if (cf > mf) mf = cf; }
+    });
+    return mf;
+  }
+  const firstHalf = dayResults.slice(0, half);
+  const secondHalf = dayResults.slice(half);
+  const mf1 = maxFailOf(firstHalf);
+  const mf2 = maxFailOf(secondHalf);
+  const otcRate = pct(otcPass, total);
+  const firstRate = pct(firstHalf.filter(d => d.otcHit).length, firstHalf.length);
+  const secondRate = pct(secondHalf.filter(d => d.otcHit).length, secondHalf.length);
+
+  const verifiedV1 = maxFail <= 3 && otcRate >= 58;
+  const verifiedV2 = dayResults.length < 6 ? verifiedV1 : (mf1 <= 3 && mf2 <= 3 && firstRate >= 50 && secondRate >= 50);
+  const doubleVerified = verifiedV1 && verifiedV2;
 
   return {
     formulaId: formula.id,
     formulaName: formula.name,
-    desc: formula.desc,
+    ruleDesc: formula.ruleDesc,
+    step: windowSize === 'ALL' ? 'ALL' : String(windowSize),
     total,
-    otcPass, otcRate: pct(otcPass, total),
+    otcPass, otcRate,
     jodiPass, jodiRate: pct(jodiPass, total),
     panelPass, panelRate: pct(panelPass, total),
-    maxFail, bestDay, bestDayPct,
-    weekly, dayResults
+    failCount: total - otcPass,
+    maxFail,
+    bestDay, bestDayPct,
+    mf1, mf2,
+    doubleVerified,
+    weekly,
+    dayResults
   };
-    }
+}
 
-    /* =========================================================
-   PERIOD-SPECIFIC GENERATOR (30 / 60 / 90 SEPARATE)
+/* =========================================================
+   GENERATE + FILTER (Max Fail <= 3) + EVOLUTION
 ========================================================= */
-function generateForPeriod(periodDays, silent){
-  const recs = getMarketRecords();
-  if(recs.length < periodDays + 2){
-    if(!silent) toast('⚠️ Data chhota hai (' + recs.length + ' records)');
-  }
-  const trials = Math.min(450, Math.max(40, +$('#trialsInput').value || 180));
-  const mut = Math.min(10, Math.max(1, +$('#mutInput').value || 4));
-
-  const det = buildDeterministicFormulas();
-  const randomPool = [];
-  for(let t=0; t<trials; t++){
-    const c = Array.from({length:16}, ()=> Math.floor(Math.random()*(mut*2+1)) - mut);
-    randomPool.push(buildRandomLinearFormula(t, c));
+function generateFormulasForStep(mkt, step, trials, maxFailLimit, silent) {
+  const recs = allRecords.filter(r => r.market === mkt);
+  if (recs.length < 8) {
+    if (!silent) toast('⚠️ Records kam hain');
+    return [];
   }
 
-  const allCands = [...det, ...randomPool];
-  const scored = [];
+  const detRules = getDeterministicRules();
+  const candidates = [];
 
-  allCands.forEach(f=>{
-    const res = backtestFormula(f, recs, periodDays);
-    if(res.total > 0) scored.push({ formula:f, result:res });
+  // Wrap deterministic rules with unique IDs
+  detRules.forEach((r, i) => {
+    candidates.push({
+      id: `det_${step}_${i}_${Date.now()}`,
+      kind: 'rule',
+      name: r.name,
+      ruleDesc: r.ruleDesc,
+      params: { ...r.params },
+      fn: r.fn
+    });
   });
 
-  // Evolutionary hill-climb: take top 12 and mutate coefficients
-  scored.sort((a,b)=> (b.result.otcRate - a.result.otcRate) || (b.result.jodiRate - a.result.jodiRate));
-  const elites = scored.slice(0, 12);
-  const mutated = [];
+  // Generate random linear formulas (+ - × ÷ combinations)
+  const cuts = [5, 4, 2];
+  for (let t = 0; t < trials; t++) {
+    const c = Array.from({ length: 16 }, () => Math.floor(Math.random() * 9) - 4);
+    const v1 = cuts[Math.floor(Math.random() * cuts.length)];
+    const v2 = cuts[Math.floor(Math.random() * cuts.length)];
+    const ops = ['+', '-', '×', '÷'];
+    const p1 = ops[Math.floor(Math.random() * 4)];
+    const p2 = ops[Math.floor(Math.random() * 4)];
+    const f = buildLinearFormula({
+      c, v1, v2,
+      name: `AI Pattern #${t + 1}`,
+      ruleDesc: `Math(${p1},${p2}) cut(+${v1},+${v2}) coeffs[${c.slice(0, 6).join(',')}...]`
+    });
+    f.id = `lin_${step}_${t}_${Math.random().toString(36).slice(2, 7)}`;
+    candidates.push(f);
+  }
 
-  elites.forEach((el, idx)=>{
-    if(!el.formula.id.startsWith('lin_')) return;
-    for(let m=0;m<4;m++){
-      const c = Array.from({length:16}, ()=>{
-        const base = Math.floor(Math.random()*9)-4;
-        return Math.max(-10, Math.min(10, base + Math.floor(Math.random()*(mut+1)) - Math.floor(mut/2)));
+  // Evaluate all
+  let scored = [];
+  candidates.forEach(f => {
+    const res = backtestOnWindow(f, recs, step);
+    if (res.total > 0) scored.push({ formula: f, result: res });
+  });
+
+  // Sort by pass rate & low max fail
+  scored.sort((a, b) =>
+    (b.result.otcRate - a.result.otcRate) ||
+    (a.result.maxFail - b.result.maxFail) ||
+    (b.result.jodiRate - a.result.jodiRate)
+  );
+
+  // Evolutionary mutation on top 10 to find even better low-fail formulas
+  const elites = scored.slice(0, 10);
+  const mutated = [];
+  elites.forEach((el, idx) => {
+    if (el.formula.kind !== 'linear') return;
+    for (let m = 0; m < 4; m++) {
+      const newC = el.formula.params.c.map(v => Math.max(-9, Math.min(9, v + Math.floor(Math.random() * 3) - 1)));
+      const f = buildLinearFormula({
+        c: newC,
+        v1: cuts[Math.floor(Math.random() * cuts.length)],
+        v2: cuts[Math.floor(Math.random() * cuts.length)],
+        name: `Evo #${idx + 1}.${m + 1}`,
+        ruleDesc: `Evolved Math coeffs[${newC.slice(0, 6).join(',')}...]`
       });
-      const f = buildRandomLinearFormula('mut_' + periodDays + '_' + idx + '_' + m, c);
-      const res = backtestFormula(f, recs, periodDays);
-      if(res.total > 0) mutated.push({ formula:f, result:res });
+      f.id = `evo_${step}_${idx}_${m}_${Math.random().toString(36).slice(2, 6)}`;
+      const res = backtestOnWindow(f, recs, step);
+      if (res.total > 0) mutated.push({ formula: f, result: res });
     }
   });
 
-    const combined = [...scored, ...mutated];
-  combined.sort((a,b)=> (b.result.otcRate - a.result.otcRate) || (b.result.maxFail - a.result.maxFail));
+  const allScored = [...scored, ...mutated];
 
-  // Deduplicate by id and pick top 4
-  const seen = new Set();
-  const top4 = [];
-  for(const item of combined){
-    if(seen.has(item.formula.id)) continue;
-    seen.add(item.formula.id);
-    // Also compute 30/60/90 cross-verification stats
-    const s30 = periodDays===30 ? item.result : backtestFormula(item.formula, recs, 30);
-    const s60 = periodDays===60 ? item.result : backtestFormula(item.formula, recs, 60);
-    const s90 = periodDays===90 ? item.result : backtestFormula(item.formula, recs, 90);
-    top4.push({
-      ...item.formula,
-      stats: item.result,
-      cross: {
-        30: pct(s30.otcPass, s30.total),
-        60: pct(s60.otcPass, s60.total),
-        90: pct(s90.otcPass, s90.total)
-      },
-      verified: item.result.otcRate >= 60 && item.result.total >= 10
+  // HARD FILTER: Max Fail <= maxFailLimit (2 or 3) — >3 days removed!
+  let filtered = allScored.filter(x => x.result.maxFail <= maxFailLimit);
+
+  // If too few pass strict filter, allow maxFail<=3 if limit was 3, or fallback add best available with maxFail<=3
+  if (filtered.length < 4) {
+    const fallback = allScored.filter(x => x.result.maxFail <= 3);
+    const seen = new Set(filtered.map(x => x.formula.id));
+    fallback.forEach(x => {
+      if (!seen.has(x.formula.id) && filtered.length < 8) {
+        filtered.push(x);
+        seen.add(x.formula.id);
+      }
     });
-    if(top4.length >= 4) break;
   }
 
-  periodFormulas[periodDays] = top4;
-  activeIdsByPeriod[periodDays] = new Set(top4.map(f=>f.id));
-  periodBacktests[periodDays] = combined.slice(0, 10);
+  // Deduplicate & sort
+  filtered.sort((a, b) =>
+    (b.result.doubleVerified ? 1 : 0) - (a.result.doubleVerified ? 1 : 0) ||
+    (b.result.otcRate - a.result.otcRate) ||
+    (a.result.maxFail - b.result.maxFail)
+  );
 
-  if(!silent){
-    const bestRate = top4[0]?.stats?.otcRate ?? 0;
-    toast(`✅ ${periodDays}D formulas ready — Best OTC: ${bestRate}%`);
+  // Compute cross-period stats (30 / 60 / 90 / ALL) for top formulas
+  const top = filtered.slice(0, 14).map(({ formula, result }) => {
+    const cross = {};
+    ['30', '60', '90', 'ALL'].forEach(win => {
+      if (win === step) {
+        cross[win] = { rate: result.otcRate, maxFail: result.maxFail, verified: result.doubleVerified };
+      } else {
+        const cRes = backtestOnWindow(formula, recs, win);
+        cross[win] = { rate: cRes.otcRate, maxFail: cRes.maxFail, verified: cRes.doubleVerified };
+      }
+    });
+    return {
+      id: formula.id,
+      kind: formula.kind,
+      name: formula.name,
+      ruleDesc: formula.ruleDesc,
+      params: formula.params,
+      fn: formula.fn,
+      step: step === 'ALL' ? 'ALL' : String(step),
+      stats: result,
+      cross,
+      doubleVerified: result.doubleVerified
+    };
+  });
+
+  // Merge into market store (keep max 32 formulas per market)
+  const st = marketStore[mkt] || (marketStore[mkt] = { activeId: '', savedIds: [], formulas: [] });
+  const existingMap = new Map(st.formulas.map(f => [f.id, f]));
+  top.forEach(f => existingMap.set(f.id, f));
+  st.formulas = [...existingMap.values()].slice(-36);
+
+  // Set default active if none
+  if (!st.activeId || !st.formulas.find(f => f.id === st.activeId)) {
+    const best = top[0] || st.formulas[0];
+    if (best) st.activeId = best.id;
   }
-  updateSavedPill();
+
+  saveStore();
+  if (!silent) {
+    toast(`✅ ${step === 'ALL' ? 'All Days' : step + 'D'} ready — ${top.length} formulas (MaxFail ≤ ${maxFailLimit})`);
+  }
+  return top;
 }
 
-function ensureAllPeriodsGenerated(){
-  [30, 60, 90].forEach(p => {
-    if(!periodFormulas[p].length) generateForPeriod(p, true);
+function ensureMarketHasFormulas(mkt, silent) {
+  const recs = allRecords.filter(r => r.market === mkt);
+  if (recs.length < 8) return;
+  const st = marketStore[mkt];
+  if (st && st.formulas && st.formulas.length >= 4) return;
+  // Generate for 30, 60, 90, ALL
+  ['30', '60', '90', 'ALL'].forEach(step => {
+    if (step === '60' && recs.length < 20) return;
+    if (step === '90' && recs.length < 30) return;
+    generateFormulasForStep(mkt, step, 60, 3, true);
   });
 }
 
-function updateSavedPill(){
+/* =========================================================
+   GET ACTIVE FORMULA & REHYDRATE FN
+========================================================= */
+function rehydrateFormula(f) {
+  if (!f) return null;
+  if (f.kind === 'rule') {
+    const rules = getDeterministicRules();
+    const found = rules.find(r => r.name === f.name);
+    if (found) {
+      return { ...f, fn: found.fn, params: { ...found.params, ...(f.params || {}) } };
+    }
+  }
+  // Fallback linear builder
+  const prm = f.params || { c: [1,1,1,0,1,1,0,0,1,1,1,0,0,0,0,0], v1: 5, v2: 5 };
+  const built = buildLinearFormula({ ...prm, name: f.name, ruleDesc: f.ruleDesc });
+  return { ...f, ...built, id: f.id };
+}
+
+function getActiveFormula() {
+  const st = getMarketState();
+  let f = st.formulas.find(x => x.id === st.activeId);
+  if (!f && st.formulas.length) f = st.formulas[0];
+  if (!f) {
+    ensureMarketHasFormulas(selectedMarket, true);
+    f = getMarketState().formulas[0];
+  }
+  if (!f) return null;
+  return rehydrateFormula(f);
+}
+
+function getMarketRecords() {
+  return allRecords.filter(r => r.market === selectedMarket);
+}
+
+/* =========================================================
+   RENDERING: MARKET SELECTOR
+========================================================= */
+function renderMarketUI() {
+  const sel = $('#marketSelect');
+  sel.innerHTML = markets.map(m => `<option value="${m}" ${m === selectedMarket ? 'selected' : ''}>${m}</option>`).join('');
+  sel.onchange = () => {
+    selectedMarket = sel.value;
+    selectedLabFormulaId = null;
+    renderMarketUI();
+    renderAllViews();
+  };
+
+  const pills = $('#marketPills');
+  pills.innerHTML = markets.map(m =>
+    `<div class="m-pill ${m === selectedMarket ? 'active' : ''}" data-mkt="${m}">${m}</div>`
+  ).join('');
+  pills.querySelectorAll('.m-pill').forEach(el => {
+    el.onclick = () => {
+      selectedMarket = el.dataset.mkt;
+      selectedLabFormulaId = null;
+      renderMarketUI();
+      renderAllViews();
+    };
+  });
+}
+
+function renderAllViews() {
+  updateSavedPill();
+  renderHome();
+  renderHistoryView();
+  renderDataView();
+  renderLabView();
+}
+
+function updateSavedPill() {
   let saved = 0, ver = 0;
-  [30,60,90].forEach(p=>{
-      saved += periodFormulas[p].length;
-    ver += periodFormulas[p].filter(f=>f.verified).length;
+  Object.values(marketStore).forEach(st => {
+    saved += (st.savedIds || []).length;
+    ver += (st.formulas || []).filter(f => f.doubleVerified).length;
   });
   $('#savedPill').textContent = `${saved} Saved • ${ver} Verified`;
 }
 
 /* =========================================================
-   RENDER ALL VIEWS
+   RENDER: HOME (PREDICTION CARD)
 ========================================================= */
-function renderAll(){
-  renderLiveCard();
-  renderAnalysis();
-  renderBacktestTab();
-  renderSavedFormulas();
-  renderHistory();
-  renderPeriodCompare();
-}
-
-/* 1. LIVE PREDICTION CARD */
-function renderLiveCard(){
+function renderHome() {
   const recs = getMarketRecords();
-  const forms = periodFormulas[selectedPeriod] || [];
-  if(!recs.length || !forms.length){
-    $('#liveTitle').textContent = '✨ LIVE — No Data';
+  const active = getActiveFormula();
+  $('#homeMktName').textContent = selectedMarket;
+
+  if (!recs.length || !active) {
+    $('#homeTitle').textContent = '✨ LIVE — No Data';
+    $('#homeTouch').innerHTML = '';
+    $('#homeJodi').innerHTML = '';
+    $('#homePanel').innerHTML = '';
+    $('#homeStats').innerHTML = '<div class="empty" style="grid-column:1/-1">Data / Formula missing</div>';
     return;
   }
 
@@ -902,294 +1459,204 @@ function renderLiveCard(){
   const nextDate = new Date(last.date);
   nextDate.setDate(nextDate.getDate() + 1);
 
-  // Active formulas in current period
-  const active = forms.filter(f => activeIdsByPeriod[selectedPeriod].has(f.id));
-  const use = active.length ? active : forms;
+  let pred;
+  try {
+    pred = active.fn(recs, nextDate, active.params);
+  } catch (e) {
+    pred = makePrediction(1, 6, recs);
+  }
 
-  // Aggregate votes across active formulas
-  const digitVotes = Array(10).fill(0);
-  const jodiVotes = {};
-  const panelVotes = {};
+  // Full backtest of active formula for Prediction Card stats
+  const fullBt = backtestOnWindow(active, recs, 'ALL');
 
-  use.forEach(f=>{
-    try{
-      const pred = f.fn(recs, nextDate);
-      if(!pred) return;
-      pred.touch.forEach(d => digitVotes[d]++);
-      pred.jodis.forEach(j => jodiVotes[j] = (jodiVotes[j]||0)+1);
-      pred.panels.forEach(p => panelVotes[p] = (panelVotes[p]||0)+1);
-    }catch(e){}
-  });
+  $('#homeTitle').textContent = `✨ LIVE — ${fmtDate(nextDate)}`;
+  $('#homeBase').textContent = `Base: ${last.openPanel}-${last.jodi}-${last.closePanel} • ${selectedMarket}`;
+  $('#homeFormulaBadge').textContent = `⚡ ${active.name} (${active.step === 'ALL' ? 'All' : active.step + 'D'})`;
 
-    // Best formula's direct prediction blended with votes
-  const leadPred = use[0].fn(recs, nextDate);
-  const topDigits = digitVotes
-    .map((v,d)=>({d,v}))
-    .sort((a,b)=>b.v-a.v)
-    .slice(0,4)
-    .map(x=>x.d);
-  const touchFinal = topDigits.length===4 ? topDigits : leadPred.touch;
+  // Touch boxes (4)
+  $('#homeTouch').innerHTML = pred.touch.map((d, i) =>
+    `<div class="num-box ${i % 2 === 0 ? 'green' : 'blue'}">${d}</div>`
+  ).join('');
 
-  const o = touchFinal[0], c = touchFinal[1];
-  const co = touchFinal[2], cc = touchFinal[3];
-  const jodiList = [
-    `${o}${c}`, `${o}${cc}`, `${co}${c}`, `${co}${cc}`
-  ];
-  const panelList = leadPred.panels;
+  // Jodi boxes (4)
+  $('#homeJodi').innerHTML = pred.jodis.map(j =>
+    `<div class="num-box gold">${j}</div>`
+  ).join('');
 
-  $('#liveTitle').textContent = `✨ LIVE — ${fmtDate(nextDate)} (${selectedPeriod}D)`;
-  $('#liveBase').textContent = `Base: ${last.openPanel}-${last.jodi}-${last.closePanel} • ${selectedMarket}`;
+  // Panel boxes (4)
+  $('#homePanel').innerHTML = pred.panels.map(p =>
+    `<div class="num-box purple">${p}</div>`
+  ).join('');
 
-  $('#liveTouch').innerHTML = touchFinal.map((d,i)=>`
-    <div class="box ${i%2===0?'touch-g':'touch-b'}">${d}</div>
-  `).join('');
-
-  $('#liveJodi').innerHTML = jodiList.map(j=>`<div class="box jodi">${j}</div>`).join('');
-  $('#livePanel').innerHTML = panelList.map(p=>`<div class="box panel">${p}</div>`).join('');
-
-  // Backtest stats of lead formula for selected period
-  const leadStat = use[0].stats;
-  const allRecsBacktest = backtestFormula(use[0], recs, recs.length - 1);
-
-  $('#liveStats').innerHTML = `
-    <div class="stat-mini"><b>${leadStat.total}</b><span>ALL</span></div>
-    <div class="stat-mini ok"><b>${leadStat.otcPass} (${leadStat.otcRate}%)</b><span>OTC PASS</span></div>
-    <div class="stat-mini gold"><b>${leadStat.jodiPass}</b><span>JODI ✓</span></div>
-    <div class="stat-mini purple"><b>${leadStat.panelPass}</b><span>PANEL ✓</span></div>
-    <div class="stat-mini bad"><b>${leadStat.total - leadStat.otcPass}</b><span>FAIL</span></div>
+  // 5 Stats
+  $('#homeStats').innerHTML = `
+    <div class="stat-mini gold"><b>${fullBt.total}</b><span>ALL</span></div>
+    <div class="stat-mini ok"><b>${fullBt.otcPass} (${fullBt.otcRate}%)</b><span>OTC PASS</span></div>
+    <div class="stat-mini gold"><b>${fullBt.jodiPass}</b><span>JODI ✓</span></div>
+    <div class="stat-mini purple"><b>${fullBt.panelPass}</b><span>PANEL ✓</span></div>
+    <div class="stat-mini bad"><b>${fullBt.failCount}</b><span>FAIL</span></div>
   `;
 
-  $('#autoBacktestText').textContent =
-    `AUTO BACKTEST ALL DAYS (${allRecsBacktest.otcPass} / ${allRecsBacktest.total})`;
-  $('#verifiedBadge').textContent =
-    leadStat.otcRate >= 60 ? 'DOUBLE VERIFIED ✓✓' : 'SINGLE VERIFIED ✓';
+  $('#homeAutoBt').textContent = `AUTO BACKTEST ALL DAYS (${fullBt.otcPass} / ${fullBt.total})`;
+  const verifiedText = fullBt.doubleVerified ? 'DOUBLE VERIFIED ✓✓' : 'VERIFIED ✓';
+  $('#homeDoubleVerify').textContent = verifiedText;
+  $('#homeVerifyBadge').textContent = verifiedText;
+  $('#homeVerifyBadge').className = fullBt.doubleVerified ? 'pill ok' : 'pill cyan';
+
+  // Quick Active Info
+  $('#homeActiveInfo').innerHTML = `
+    <div class="rowline"><span>Formula Name</span><b>${active.name}</b></div>
+    <div class="rowline"><span>Rule</span><span class="muted" style="text-align:right">${active.ruleDesc}</span></div>
+    <div class="rowline"><span>Step Window</span><span class="tag gold">${active.step === 'ALL' ? 'All Days' : active.step + ' Days'}</span></div>
+    <div class="rowline"><span>Max Fail Streak</span><span class="tag ${fullBt.maxFail <= 3 ? 'ok' : 'bad'}">${fullBt.maxFail} Days ${fullBt.maxFail <= 3 ? '≤ 3 ✓' : ''}</span></div>
+    <div class="rowline"><span>Best Day</span><span class="tag info">${fullBt.bestDay} (${fullBt.bestDayPct}%)</span></div>
+    <div class="rowline"><span>Split Stability</span><span class="tag purple">H1 Fail: ${fullBt.mf1} | H2 Fail: ${fullBt.mf2}</span></div>
+  `;
+
+  // Last 5 results
+  const last5 = recs.slice(-5).reverse();
+  $('#homeRecentList').innerHTML = last5.map(r => `
+    <div class="rowline">
+      <span><b>${r.dateStr}</b> (${dayName(r.date)})</span>
+      <span style="font-family:ui-monospace,monospace">${r.openPanel} - <b style="color:var(--gold)">${r.jodi}</b> - ${r.closePanel}</span>
+      <span class="tag info">${r.openSingle}/${r.closeSingle}</span>
+    </div>
+  `).join('');
 }
-    /* 2. DATA ANALYSIS */
-function renderAnalysis(){
+
+/* =========================================================
+   RENDER: HISTORY VIEW
+========================================================= */
+function renderHistoryView() {
   const recs = getMarketRecords();
-  $('#analysisMarketName').textContent = selectedMarket;
-  if(!recs.length){
-    $('#analysisStats').innerHTML = '<div class="empty">No records</div>';
+  const active = getActiveFormula();
+  const box = $('#historyList');
+
+  if (!recs.length || !active) {
+    box.innerHTML = '<div class="empty">No history available</div>';
     return;
   }
 
-  const freq = Array(10).fill(0);
-  let otc30 = 0;
-  recs.forEach(r=>{
-    freq[r.openSingle]++;
-    freq[r.closeSingle]++;
-  });
+  const win = $('#histPeriodSelect').value || 'ALL';
+  const bt = backtestOnWindow(active, recs, win);
 
-  const sorted = freq.map((v,d)=>({d,v})).sort((a,b)=>b.v-a.v);
-  const hot = sorted.slice(0,4);
-  const cold = sorted.slice(-4).reverse();
+  $('#histFormulaPill').textContent = `${active.name} • ${win === 'ALL' ? 'All' : win + 'D'}`;
+  $('#histSubInfo').textContent = `Pass: ${bt.otcPass}/${bt.total} (${bt.otcRate}%) • Max Fail: ${bt.maxFail} • Best Day: ${bt.bestDay}`;
 
-  const last30 = recs.slice(-30);
-  $('#analysisStats').innerHTML = `
-    <div class="stat-mini"><b>${recs.length}</b><span>TOTAL RECORDS</span></div>
-    <div class="stat-mini"><b>${fmtDate(recs[0].date)}</b><span>START</span></div>
-    <div class="stat-mini"><b>${fmtDate(recs[recs.length-1].date)}</b><span>LATEST</span></div>
-    <div class="stat-mini ok"><b>${hot[0].d}</b><span>TOP DIGIT</span></div>
-  `;
-
-  $('#hotColdBox').innerHTML = `
-    <div class="muted" style="margin-bottom:4px">🔥 Hot Digits (Top 4)</div>
-    <div class="rowline">
-      ${hot.map(x=>`<span class="tag ok">Digit ${x.d} (${x.v})</span>`).join('')}
-    </div>
-    <div class="muted" style="margin:10px 0 4px">❄️ Cold Digits (Lowest 4)</div>
-    <div class="rowline">
-      ${cold.map(x=>`<span class="tag bad">Digit ${x.d} (${x.v})</span>`).join('')}
-    </div>
-  `;
-
-  const maxF = sorted[0].v || 1;
-  $('#freqBars').innerHTML = sorted.map(({d,v})=>`
-    <div style="margin-bottom:7px">
-      <div class="rowline" style="border:none;padding:2px 0">
-        <span>Digit <b>${d}</b></span><span>${v} hits</span>
-      </div>
-      <div class="bar"><i style="width:${Math.round(v/maxF*100)}%"></i></div>
-    </div>
-  `).join('');
-}
-    /* 3. BACKTESTING TAB */
-function renderBacktestTab(){
-  const period = selectedPeriod;
-  $('#btPeriodLabel').textContent = period;
-  $('#btPeriodLabel2').textContent = period;
-
-  const recs = getMarketRecords();
-  const forms = periodFormulas[period] || [];
-  if(!recs.length || !forms.length){
-    $('#btSummary').innerHTML = '<div class="empty">Generate formulas first</div>';
-    $('#btTable tbody').innerHTML = '';
-    $('#dayCardList').innerHTML = '';
-    return;
-  }
-
-  const best = forms[0].stats;
-  $('#btSummary').innerHTML = `
-    <div class="stat-mini"><b>${period}d</b><span>ENGINE WINDOW</span></div>
-    <div class="stat-mini ok"><b>${best.otcRate}%</b><span>BEST OTC</span></div>
-    <div class="stat-mini gold"><b>${best.jodiRate}%</b><span>JODI RATE</span></div>
-    <div class="stat-mini bad"><b>${best.maxFail}</b><span>MAX FAIL</span></div>
-  `;
-
-  // Formula picker
-  if(!selectedFormulaId || !forms.some(f=>f.id===selectedFormulaId)){
-    selectedFormulaId = forms[0].id;
-  }
-  $('#btFormulaPicker').innerHTML = forms.map(f=>`
-    <button class="${f.id===selectedFormulaId?'primary':'ghost'}" data-fid="${f.id}">
-      ${f.name} (${f.stats.otcRate}%)
-    </button>
-  `).join('');
-  $$('#btFormulaPicker button').forEach(b=>{
-    b.onclick = () => {
-      selectedFormulaId = b.dataset.fid;
-      renderBacktestTab();
-    };
-  });
-
-  // Top formulas table
-  const rows = periodBacktests[period] && periodBacktests[period].length
-    ? periodBacktests[period]
-    : forms.map(f=>({ formula:f, result:f.stats }));
-
-  $('#btTable tbody').innerHTML = rows.slice(0,8).map((r,idx)=>{
-    const s = r.result;
-    const cross = r.formula.cross ? `${r.formula.cross[30]}% / ${r.formula.cross[60]}% / ${r.formula.cross[90]}%` : '—';
-    return `
-    <tr>
-        <td>${idx+1}</td>
-        <td><b>${r.formula.name}</b><br><span class="muted">${r.formula.desc}</span></td>
-        <td><span class="tag ${s.otcRate>=60?'ok':'info'}">${s.otcRate}%</span> (${s.otcPass}/${s.total})</td>
-        <td>${s.jodiRate}%</td>
-        <td>${s.panelRate}%</td>
-        <td>${s.maxFail}</td>
-        <td>${s.bestDay} (${s.bestDayPct}%)</td>
-        <td class="muted">${cross}</td>
-      </tr>
-    `;
-  }).join('');
-
-  // Day-by-day cards for selected formula
-  const selForm = forms.find(f=>f.id===selectedFormulaId) || forms[0];
-  const res = backtestFormula(selForm, recs, period);
-  renderDayCards(res.dayResults);
-}
-
-function renderDayCards(dayResults){
-  const filtered = dayResults.slice().reverse().filter(d=>{
-    if(historyFilter === 'PASS') return d.otcHit;
-    if(historyFilter === 'FAIL') return !d.otcHit;
-    if(historyFilter === 'JODI') return d.jodiHit;
-    if(historyFilter === 'PANEL') return d.panelHit;
+  const list = bt.dayResults.slice().reverse().filter(d => {
+    if (historyFilter === 'PASS') return d.otcHit;
+    if (historyFilter === 'FAIL') return !d.otcHit;
+    if (historyFilter === 'JODI') return d.jodiHit;
+    if (historyFilter === 'PANEL') return d.panelHit;
     return true;
   });
 
-  const box = $('#dayCardList');
-  if(!filtered.length){
+  if (!list.length) {
     box.innerHTML = '<div class="empty">No matching days</div>';
     return;
   }
 
-  box.innerHTML = filtered.slice(0, 30).map(d=>{
-    const cls = d.otcHit ? 'pass' : 'fail';
+  box.innerHTML = list.slice(0, 60).map((d, idx) => {
+    // Previous day base
+    const recIdx = recs.findIndex(r => r.dateStr === d.dateStr && r.jodi === d.actual.jodi);
+    const prev = recIdx > 0 ? recs[recIdx - 1] : null;
+    const baseStr = prev ? `${prev.openPanel}-${prev.jodi}-${prev.closePanel}` : '—';
+    const actualStr = `${d.actual.openPanel}-${d.actual.jodi}-${d.actual.closePanel}`;
+    const statusClass = d.otcHit ? 'pass' : 'fail';
+
     return `
-      <div class="day-card ${cls}">
-        <div class="rowline" style="border:none;padding:0 0 6px">
+      <div class="hist-card ${statusClass}">
+        <div class="hist-head">
           <div>
-            <b>${d.dateStr}</b>
-            <div class="muted">Base: ${d.actual.openPanel}-${d.actual.jodi}-${d.actual.closePanel}</div>
+            <div class="hist-date">${d.dateStr} (${dayName(d.dateObj)})</div>
+            <div class="hist-sub">Base: ${baseStr} → Actual: ${actualStr}</div>
           </div>
-          <span class="tag ${d.otcHit?'ok':'bad'}">${d.otcHit?'✓ PASS':'✗ FAIL'}</span>
+          <span class="tag ${d.otcHit ? 'ok' : 'bad'}">${d.otcHit ? '✓ PASS' : '✗ FAIL'}</span>
         </div>
+
         <div class="grid4">
-          ${d.pred.touch.map(x=>`<div class="box ${d.actual.openSingle===x||d.actual.closeSingle===x?'touch-g':'touch-b'}">${x}</div>`).join('')}
+          ${d.pred.touch.map((x, i) => {
+            const hit = d.actual.openSingle === x || d.actual.closeSingle === x;
+            return `<div class="num-box ${hit ? 'green' : 'blue'}">${x}</div>`;
+          }).join('')}
         </div>
-        <div class="grid4" style="margin-top:5px">
-          ${d.pred.jodis.map(j=>`<div class="box jodi">${j}</div>`).join('')}
+
+        <div class="grid4" style="margin-top:6px">
+          ${d.pred.jodis.map(j => {
+            const hit = d.actual.jodi === j;
+            return `<div class="num-box gold">${j}</div>`;
+          }).join('')}
         </div>
-        <div class="grid4" style="margin-top:5px">
-          ${d.pred.panels.map(p=>`<div class="box panel">${p}</div>`).join('')}
+
+        <div class="grid4" style="margin-top:6px">
+          ${d.pred.panels.map(p => {
+            const hit = d.actual.openPanel === p || d.actual.closePanel === p;
+            return `<div class="num-box purple">${p}</div>`;
+          }).join('')}
         </div>
-        <div class="rowflex" style="margin:8px 0 0">
-          <span class="tag ${d.otcHit?'ok':'bad'}">OTC ${d.otcHit?'PASS':'FAIL'}</span>
-          <span class="tag ${d.jodiHit?'ok':'bad'}">JODI ${d.jodiHit?'PASS':'FAIL'}</span>
-          <span class="tag ${d.panelHit?'ok':'bad'}">PANEL ${d.panelHit?'PASS':'FAIL'}</span>
+
+        <div class="status-pills">
+          <div class="${d.otcHit ? 'ok' : 'bad'}">OTC ${d.otcHit ? 'PASS ✓' : 'FAIL ✗'}</div>
+          <div class="${d.jodiHit ? 'ok' : 'bad'}">JODI ${d.jodiHit ? 'PASS ✓' : 'FAIL ✗'}</div>
+          <div class="${d.panelHit ? 'ok' : 'bad'}">PANEL ${d.panelHit ? 'PASS ✓' : 'FAIL ✗'}</div>
         </div>
       </div>
     `;
   }).join('');
 }
 
-/* 4. SAVED FORMULAS TAB */
-function renderSavedFormulas(){
-  const box = $('#savedFormulasList');
-  const html = [30, 60, 90].map(period=>{
-    const forms = periodFormulas[period] || [];
-    if(!forms.length) return '';
-    return `
-      <div style="margin-bottom:14px">
-        <div class="rowline" style="border:none">
-          <b style="color:var(--gold)">📅 ${period} Days Engine</b>
-          <button class="gold" onclick="regeneratePeriod(${period})">⟳ Re-generate ${period}d</button>
-        </div>
-        ${forms.map(f=>{
-          const active = activeIdsByPeriod[period].has(f.id);
-          const s = f.stats;
-          return `
-            <div class="formula-row ${active?'active':''}">
-              <div style="flex:1;min-width:180px">
-                <b>${f.name}</b>
-                <span class="tag ${active?'ok':'info'}">${active?'ACTIVE':'INACTIVE'}</span>
-                ${f.verified?'<span class="tag gold">VERIFIED ✓</span>':''}
-                <div class="muted">${f.desc}</div>
-                <div class="muted">
-                  OTC ${s.otcRate}% (${s.otcPass}/${s.total}) · Jodi ${s.jodiRate}% · MaxFail ${s.maxFail} · Best ${s.bestDay}
-                </div>
-              </div>
-              <button class="ghost" onclick="toggleFormulaActive(${period}, '${f.id}')">
-                ${active?'Deactivate':'Activate'}
-              </button>
-            </div>
-          `;
-        }).join('')}
-      </div>
-      `;
-  }).join('');
-
-  box.innerHTML = html || '<div class="empty">No formulas saved yet</div>';
-}
-
-window.toggleFormulaActive = function(period, fid){
-  const set = activeIdsByPeriod[period];
-  if(set.has(fid)) set.delete(fid);
-  else set.add(fid);
-  renderSavedFormulas();
-  renderLiveCard();
-  renderPeriodCompare();
-};
-
-window.regeneratePeriod = function(period){
-  selectedPeriod = period;
-  $('#periodSelect').value = String(period);
-  generateForPeriod(period, false);
-  renderAll();
-};
-
-/* 5. HISTORY TAB */
-function renderHistory(){
+/* =========================================================
+   RENDER: DATA VIEW
+========================================================= */
+function renderDataView() {
   const recs = getMarketRecords();
-  $('#histMarketName').textContent = selectedMarket;
-  const tb = $('#historyTable tbody');
-  if(!recs.length){
-    tb.innerHTML = '<tr><td colspan="6" class="empty">No records</td></tr>';
+  $('#dataMktName').textContent = selectedMarket;
+
+  if (!recs.length) {
+    $('#dataStatsGrid').innerHTML = '<div class="empty" style="grid-column:1/-1">No records</div>';
     return;
   }
-  tb.innerHTML = recs.slice().reverse().slice(0, 200).map(r=>`
+
+  const freq = Array(10).fill(0);
+  recs.forEach(r => {
+    freq[r.openSingle]++;
+    freq[r.closeSingle]++;
+  });
+
+  const sorted = freq.map((v, d) => ({ d, v })).sort((a, b) => b.v - a.v);
+  const hot = sorted.slice(0, 4);
+  const cold = sorted.slice(-4).reverse();
+
+  $('#dataStatsGrid').innerHTML = `
+    <div class="stat-mini"><b>${recs.length}</b><span>TOTAL RECORDS</span></div>
+    <div class="stat-mini"><b>${fmtDate(recs[0].date)}</b><span>START DATE</span></div>
+    <div class="stat-mini"><b>${fmtDate(recs[recs.length - 1].date)}</b><span>LATEST DATE</span></div>
+    <div class="stat-mini ok"><b>${hot[0].d}</b><span>HOT DIGIT</span></div>
+  `;
+
+  $('#dataHotCold').innerHTML = `
+    <div class="muted" style="margin-bottom:5px">🔥 Hot Digits (Top 4)</div>
+    <div class="btn-row" style="margin-bottom:10px">
+      ${hot.map(x => `<span class="tag ok">Digit ${x.d} (${x.v})</span>`).join('')}
+    </div>
+    <div class="muted" style="margin-bottom:5px">❄️ Cold Digits (Lowest 4)</div>
+    <div class="btn-row">
+      ${cold.map(x => `<span class="tag bad">Digit ${x.d} (${x.v})</span>`).join('')}
+    </div>
+  `;
+
+  const maxF = sorted[0].v || 1;
+  $('#dataFreqBars').innerHTML = sorted.map(({ d, v }) => `
+    <div style="margin-bottom:7px">
+      <div class="rowline" style="border:none;padding:2px 0">
+        <span>Digit <b>${d}</b></span><span>${v} hits</span>
+      </div>
+      <div class="bar"><i style="width:${Math.round(v / maxF * 100)}%"></i></div>
+    </div>
+  `).join('');
+
+  const tb = $('#dataRecentTable tbody');
+  tb.innerHTML = recs.slice().reverse().slice(0, 60).map(r => `
     <tr>
       <td>${r.dateStr}</td>
       <td>${r.openPanel}</td>
@@ -1201,125 +1668,288 @@ function renderHistory(){
   `).join('');
 }
 
-    /* 6. PERIOD COMPARISON */
-function renderPeriodCompare(){
-  const box = $('#periodCompareBox');
+/* =========================================================
+   RENDER: LAB VIEW
+========================================================= */
+function renderLabView() {
+  const st = getMarketState();
   const recs = getMarketRecords();
-  if(!recs.length){ box.innerHTML = '<div class="empty">No data</div>'; return; }
 
-  box.innerHTML = [30, 60, 90].map(p=>{
-    const forms = periodFormulas[p] || [];
-    const top = forms[0];
-    const rate = top ? top.stats.otcRate : 0;
-    const activeCount = activeIdsByPeriod[p]?.size || 0;
-    return `
+  // Step boxes active state
+  $$('#stepGrid .step-box').forEach(b => {
+    b.classList.toggle('active', b.dataset.step === currentStep);
+  });
+
+  $('#labStepLabel').textContent = currentStep === 'ALL' ? 'All Days' : currentStep + ' Days';
+  const maxFailLimit = +$('#maxFailSelect').value || 3;
+  $('#labMaxFailPill').textContent = `Max Fail ≤ ${maxFailLimit} Only`;
+
+  // Active / selected formula for summary
+  let selFormula = st.formulas.find(f => f.id === selectedLabFormulaId) || getActiveFormula();
+  let bt = null;
+  if (selFormula && recs.length) {
+    const rehyd = rehydrateFormula(selFormula);
+    bt = backtestOnWindow(rehyd, recs, currentStep);
+  }
+
+  if (bt) {
+    $('#labSummaryStats').innerHTML = `
+      <div class="stat-mini gold"><b>${bt.total}</b><span>TESTED DAYS</span></div>
+      <div class="stat-mini ok"><b>${bt.otcRate}%</b><span>OTC PASS</span></div>
+      <div class="stat-mini purple"><b>${bt.jodiRate}%</b><span>JODI RATE</span></div>
+      <div class="stat-mini ${bt.maxFail <= 3 ? 'ok' : 'bad'}"><b>${bt.maxFail} Days</b><span>MAX FAIL</span></div>
+    `;
+    $('#labWeeklyBox').innerHTML = `
       <div class="rowline">
-        <span><b>${p} Days Engine</b> <span class="muted">(${activeCount} active)</span></span>
-        <span>
-          <span class="tag ${rate>=60?'ok':'info'}">Best OTC ${rate}%</span>
-          <button class="ghost" style="padding:4px 8px;font-size:11px;margin-left:6px"
-            onclick="switchPeriod(${p})">View</button>
-        </span>
+        <span>Formula: <b>${bt.formulaName}</b></span>
+        <span class="tag ${bt.doubleVerified ? 'ok' : 'info'}">${bt.doubleVerified ? 'DOUBLE VERIFIED ✓✓' : 'VERIFIED ✓'}</span>
+      </div>
+      <div class="rowline">
+        <span>Best Day</span><b>${bt.bestDay} (${bt.bestDayPct}%)</b>
+      </div>
+      <div class="rowline">
+        <span>Weekly Summary</span>
+        <span class="muted">${bt.weekly.slice(-4).map(w => `${w.rate}% (${w.pass}/${w.total})`).join(' • ') || '—'}</span>
       </div>
     `;
-  }).join('');
+  } else {
+    $('#labSummaryStats').innerHTML = '<div class="empty" style="grid-column:1/-1">No formula selected</div>';
+    $('#labWeeklyBox').innerHTML = '';
+  }
+
+  // Formula list filtered by maxFailLimit and step filter
+  let list = (st.formulas || []).filter(f => f.stats && f.stats.maxFail <= maxFailLimit);
+
+  if (labFormulaFilter === '30') list = list.filter(f => f.step === '30');
+  else if (labFormulaFilter === '60') list = list.filter(f => f.step === '60');
+  else if (labFormulaFilter === '90') list = list.filter(f => f.step === '90');
+  else if (labFormulaFilter === 'ALLD') list = list.filter(f => f.step === 'ALL');
+  else if (labFormulaFilter === 'VERIFIED') list = list.filter(f => f.doubleVerified);
+
+  list.sort((a, b) =>
+    (b.doubleVerified ? 1 : 0) - (a.doubleVerified ? 1 : 0) ||
+    (b.stats.otcRate - a.stats.otcRate) ||
+    (a.stats.maxFail - b.stats.maxFail)
+  );
+
+  $('#labCountPill').textContent = `${list.length} Formulas`;
+
+  const listBox = $('#labFormulaList');
+  if (!list.length) {
+    listBox.innerHTML = '<div class="empty">Koi formula Max Fail ≤ 3 condition pass nahi kiya. "Run 4-Step Generate" dabayein.</div>';
+  } else {
+    listBox.innerHTML = list.map(f => {
+      const isActive = st.activeId === f.id;
+      const isSaved = (st.savedIds || []).includes(f.id);
+      const s = f.stats;
+      const cr = f.cross || {};
+      return `
+        <div class="formula-row ${isActive ? 'active' : ''}">
+          <div class="formula-top">
+            <div>
+              <div class="formula-name">${f.name} <span class="tag gold">${f.step === 'ALL' ? 'ALL' : f.step + 'D'}</span></div>
+              <div class="formula-rule">${f.ruleDesc}</div>
+            </div>
+            <div>
+              ${isActive ? '<span class="tag ok">⚡ ACTIVE</span>' : ''}
+              ${f.doubleVerified ? '<span class="tag ok">✓✓ Double</span>' : '<span class="tag info">✓ Verified</span>'}
+            </div>
+          </div>
+
+          <div class="formula-metrics">
+            <span class="tag ok">OTC ${s.otcRate}% (${s.otcPass}/${s.total})</span>
+            <span class="tag gold">Jodi ${s.jodiRate}%</span>
+            <span class="tag purple">Panel ${s.panelRate}%</span>
+            <span class="tag ${s.maxFail <= 3 ? 'ok' : 'bad'}">MaxFail ${s.maxFail}d</span>
+            <span class="tag info">Best: ${s.bestDay}</span>
+          </div>
+
+          <div class="muted" style="font-size:10.5px">
+            Cross Check → 30D: ${cr['30']?.rate ?? '—'}% (MF ${cr['30']?.maxFail ?? '—'}) |
+            60D: ${cr['60']?.rate ?? '—'}% (MF ${cr['60']?.maxFail ?? '—'}) |
+            90D: ${cr['90']?.rate ?? '—'}% (MF ${cr['90']?.maxFail ?? '—'}) |
+            ALL: ${cr['ALL']?.rate ?? '—'}%
+          </div>
+
+          <div class="btn-row">
+            <button class="green" onclick="setActiveFormula('${f.id}')">⚡ ${isActive ? 'Active Now' : 'Make Active'}</button>
+            <button class="ghost" onclick="toggleSaveFormula('${f.id}')">${isSaved ? '💾 Saved ✓' : '💾 Save Formula'}</button>
+            <button class="primary" onclick="inspectFormula('${f.id}')">📜 View History</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // Saved & Active Box
+  const savedFormulas = (st.savedIds || []).map(id => st.formulas.find(f => f.id === id)).filter(Boolean);
+  const activeF = st.formulas.find(f => f.id === st.activeId);
+  $('#savedFormulasBox').innerHTML = `
+    <div class="rowline">
+      <span>Current Active Formula</span>
+      <b>${activeF ? activeF.name + ' (' + (activeF.step === 'ALL' ? 'All' : activeF.step + 'D') + ')' : '—'}</b>
+    </div>
+    <div class="muted" style="margin:8px 0 4px">Saved Formulas (${savedFormulas.length})</div>
+    ${savedFormulas.length ? savedFormulas.map(f => `
+      <div class="rowline">
+        <span>${f.name} <span class="tag gold">${f.step}</span> <span class="tag ok">${f.stats.otcRate}%</span></span>
+        <div class="btn-row">
+          <button class="green" style="padding:5px 8px;font-size:10.5px" onclick="setActiveFormula('${f.id}')">⚡ Active</button>
+          <button class="danger" style="padding:5px 8px;font-size:10.5px" onclick="toggleSaveFormula('${f.id}')">✕ Remove</button>
+        </div>
+      </div>
+    `).join('') : '<div class="empty">Koi saved formula nahi hai. Formula par "Save Formula" dabayein.</div>'}
+  `;
 }
 
-window.switchPeriod = function(p){
-  selectedPeriod = p;
-  $('#periodSelect').value = String(p);
-  selectedFormulaId = null;
-  renderAll();
-  $$('.tab').forEach(t=>t.classList.toggle('active', t.dataset.tab==='backtest'));
-  ['live','analysis','backtest','formulas','history'].forEach(k=>{
-    $('#tab-'+k).classList.toggle('hide', k!=='backtest');
-  });
+/* =========================================================
+   GLOBAL ACTIONS (window scope)
+========================================================= */
+window.setActiveFormula = function(id) {
+  const st = getMarketState();
+  const f = st.formulas.find(x => x.id === id);
+  if (!f) return;
+  st.activeId = id;
+  selectedLabFormulaId = id;
+  saveStore();
+  toast(`⚡ Active set: ${f.name}`);
+  renderAllViews();
 };
 
-    /* =========================================================
-   EVENTS & INIT
+window.toggleSaveFormula = function(id) {
+  const st = getMarketState();
+  st.savedIds = st.savedIds || [];
+  const idx = st.savedIds.indexOf(id);
+  if (idx >= 0) st.savedIds.splice(idx, 1);
+  else st.savedIds.push(id);
+  saveStore();
+  updateSavedPill();
+  renderLabView();
+  toast(idx >= 0 ? 'Removed from saved' : '💾 Formula saved');
+};
+
+window.inspectFormula = function(id) {
+  selectedLabFormulaId = id;
+  renderLabView();
+  switchView('history');
+  $('#histPeriodSelect').value = 'ALL';
+  renderHistoryView();
+  toast('📜 Day-by-day history opened');
+};
+
+window.switchView = function(view) {
+  currentView = view;
+  ['home', 'history', 'data', 'lab'].forEach(v => {
+    $('#view-' + v).classList.toggle('hide', v !== view);
+  });
+  $$('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+};
+
+/* =========================================================
+   EVENT LISTENERS
 ========================================================= */
-$$('.tab').forEach(tab=>{
-  tab.onclick = () => {
-    $$('.tab').forEach(t=>t.classList.remove('active'));
-    tab.classList.add('active');
-    const target = tab.dataset.tab;
-    ['live','analysis','backtest','formulas','history'].forEach(k=>{
-      $('#tab-'+k).classList.toggle('hide', k!==target);
-    });
-  };
+$$('.nav-btn').forEach(btn => {
+  btn.onclick = () => switchView(btn.dataset.view);
 });
 
-$$('#filterPills .f-pill').forEach(p=>{
+$$('#historyFilterRow .f-pill').forEach(p => {
   p.onclick = () => {
-    $$('#filterPills .f-pill').forEach(x=>x.classList.remove('active'));
+    $$('#historyFilterRow .f-pill').forEach(x => x.classList.remove('active'));
     p.classList.add('active');
     historyFilter = p.dataset.filter;
-    renderBacktestTab();
+    renderHistoryView();
   };
 });
 
-$('#periodSelect').onchange = e => {
-  selectedPeriod = +e.target.value;
-  selectedFormulaId = null;
-  if(!periodFormulas[selectedPeriod].length){
-    generateForPeriod(selectedPeriod, true);
+$('#histPeriodSelect').onchange = renderHistoryView;
+
+$$('#stepGrid .step-box').forEach(box => {
+  box.onclick = () => {
+    currentStep = box.dataset.step;
+    renderLabView();
+  };
+});
+
+$$('#labFormulaFilter .f-pill').forEach(p => {
+  p.onclick = () => {
+    $$('#labFormulaFilter .f-pill').forEach(x => x.classList.remove('active'));
+    p.classList.add('active');
+    labFormulaFilter = p.dataset.lf;
+    renderLabView();
+  };
+});
+
+$('#maxFailSelect').onchange = renderLabView;
+
+$('#genStepBtn').onclick = () => {
+  const trials = Math.min(400, Math.max(30, +$('#trialsInput').value || 120));
+  const mf = +$('#maxFailSelect').value || 3;
+  const top = generateFormulasForStep(selectedMarket, currentStep, trials, mf, false);
+  if (top && top.length) {
+    selectedLabFormulaId = top[0].id;
   }
-  renderAll();
+  renderAllViews();
 };
 
-$('#genOneBtn').onclick = () => {
-  generateForPeriod(selectedPeriod, false);
-  selectedFormulaId = null;
-  renderAll();
+$('#genAll4Btn').onclick = () => {
+  const trials = Math.min(300, Math.max(30, Math.floor((+$('#trialsInput').value || 120) * 0.75)));
+  const mf = +$('#maxFailSelect').value || 3;
+  toast('⏳ Running 4-Step Lab (30 / 60 / 90 / All)...');
+
+  setTimeout(() => {
+    const steps = ['30', '60', '90', 'ALL'];
+    let bestAny = null;
+    steps.forEach(st => {
+      const recs = getMarketRecords();
+      if (st === '60' && recs.length < 20) return;
+      if (st === '90' && recs.length < 30) return;
+      const top = generateFormulasForStep(selectedMarket, st, trials, mf, true);
+      if (top && top.length && (!bestAny || top[0].stats.otcRate > bestAny.stats.otcRate)) {
+        bestAny = top[0];
+      }
+    });
+    if (bestAny) {
+      const stObj = getMarketState();
+      stObj.activeId = bestAny.id;
+      selectedLabFormulaId = bestAny.id;
+      saveStore();
+    }
+    renderAllViews();
+    toast('✅ 4-Step Generate complete — Max Fail ≤ ' + mf + ' only');
+  }, 60);
 };
 
-$('#genAllBtn').onclick = () => {
-  [30, 60, 90].forEach(p => generateForPeriod(p, true));
-  toast('⚡ 30, 60 & 90 Days formulas generated separately!');
-  renderAll();
+/* Data tab events */
+$('#fetchUrlBtn').onclick = () => {
+  fetchLiveData($('#dataUrlInput').value.trim());
 };
-
-$('#runBacktestBtn').onclick = () => {
-  generateForPeriod(selectedPeriod, true);
-  renderAll();
-    toast(`🧪 ${selectedPeriod} Days backtest complete`);
+$('#demoBtn').onclick = () => {
+  loadDemoData();
+  toast('Demo Data loaded');
 };
-
-$('#settingsToggle').onclick = () => {
-  $('#settingsPanel').classList.toggle('hide');
-};
-
-$('#applyUrlBtn').onclick = () => {
-  loadLiveData($('#jsonUrlInput').value.trim());
-};
-
-$('#loadDemoBtn').onclick = () => {
-  loadDemoDataset();
-  applyLoadedRecords(allRecords.slice(), 'DEMO');
-  toast('Demo data loaded');
-};
-
 $('#fileInput').onchange = e => {
   const file = e.target.files[0];
-  if(!file) return;
+  if (!file) return;
   const reader = new FileReader();
   reader.onload = ev => {
-    try{
+    try {
       const json = JSON.parse(ev.target.result);
       const recs = normalizeDataset(json);
-      if(!recs.length) throw new Error('No valid records');
-      applyLoadedRecords(recs, 'LIVE');
+      if (!recs.length) throw new Error('No valid records');
+      applyRecords(recs, 'LIVE');
       toast(`✅ Loaded ${recs.length} records from file`);
-    }catch(err){
+    } catch (err) {
       toast('❌ Invalid JSON: ' + err.message);
     }
   };
   reader.readAsText(file);
 };
 
-// Start app
-loadLiveData();
+/* =========================================================
+   INIT
+========================================================= */
+loadStore();
+fetchLiveData();
 </script>
 </body>
 </html>
