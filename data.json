@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "12\/30\/2026, 8:30:12 AM",
+  "last_updated": "12\/30\/2026, 8:30:47 AM",
   "markets": [
     "SRIDEVI",
     "TIME BAZAR",
@@ -4712,6 +4712,12 @@
       "marketName": "MILAN DAY",
       "date": "28-12-2026",
       "result": "370 - 02 - 345",
+      "isHoliday": false
+    },
+    {
+      "marketName": "MILAN DAY",
+      "date": "29-12-2026",
+      "result": "577 - 94 - 338",
       "isHoliday": false
     },
     {
