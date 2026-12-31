@@ -1,0 +1,61 @@
+{
+  "app": "A23 PRO",
+  "updatedAt": 1798690909176,
+  "count": 6,
+  "entries": [
+    {
+      "id": "TIME BAZAR_30-12-2026",
+      "market": "TIME BAZAR",
+      "date": "30-12-2026",
+      "openPanel": "880",
+      "jodi": "64",
+      "closePanel": "680",
+      "isHoliday": false
+    },
+    {
+      "id": "MADHUR DAY_30-12-2026",
+      "market": "MADHUR DAY",
+      "date": "30-12-2026",
+      "openPanel": "778",
+      "jodi": "21",
+      "closePanel": "290",
+      "isHoliday": false
+    },
+    {
+      "id": "MILAN DAY_30-12-2026",
+      "market": "MILAN DAY",
+      "date": "30-12-2026",
+      "openPanel": "247",
+      "jodi": "35",
+      "closePanel": "366",
+      "isHoliday": false
+    },
+    {
+      "id": "RAJDHANI DAY_30-12-2026",
+      "market": "RAJDHANI DAY",
+      "date": "30-12-2026",
+      "openPanel": "389",
+      "jodi": "01",
+      "closePanel": "290",
+      "isHoliday": false
+    },
+    {
+      "id": "KALYAN_30-12-2026",
+      "market": "KALYAN",
+      "date": "30-12-2026",
+      "openPanel": "678",
+      "jodi": "11",
+      "closePanel": "245",
+      "isHoliday": false
+    },
+    {
+      "id": "SRIDEVI_31-12-2026",
+      "market": "SRIDEVI",
+      "date": "31-12-2026",
+      "openPanel": "160",
+      "jodi": "74",
+      "closePanel": "680",
+      "isHoliday": false
+    }
+  ]
+}
