@@ -1,0 +1,17 @@
+{
+  "marketName": "TIME BAZAR",
+  "marketSlug": "TIME_BAZAR",
+  "last_updated": "2027-01-02T04:01:55Z",
+  "total_records": 1,
+  "records": [
+    {
+      "date": "01-01-2027",
+      "openPanel": "569",
+      "jodi": "05",
+      "closePanel": "366",
+      "result": "569 - 05 - 366",
+      "isHoliday": false,
+      "valid": true
+    }
+  ]
+}

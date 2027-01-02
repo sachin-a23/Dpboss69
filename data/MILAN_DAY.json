@@ -1,0 +1,17 @@
+{
+  "marketName": "MILAN DAY",
+  "marketSlug": "MILAN_DAY",
+  "last_updated": "2027-01-02T04:01:56Z",
+  "total_records": 1,
+  "records": [
+    {
+      "date": "01-01-2027",
+      "openPanel": "458",
+      "jodi": "71",
+      "closePanel": "560",
+      "result": "458 - 71 - 560",
+      "isHoliday": false,
+      "valid": true
+    }
+  ]
+}

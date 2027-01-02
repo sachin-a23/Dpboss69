@@ -1,0 +1,17 @@
+{
+  "marketName": "MAIN BAZAR",
+  "marketSlug": "MAIN_BAZAR",
+  "last_updated": "2027-01-02T04:02:01Z",
+  "total_records": 1,
+  "records": [
+    {
+      "date": "01-01-2027",
+      "openPanel": "128",
+      "jodi": "17",
+      "closePanel": "458",
+      "result": "128 - 17 - 458",
+      "isHoliday": false,
+      "valid": true
+    }
+  ]
+}

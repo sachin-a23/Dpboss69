@@ -1,0 +1,17 @@
+{
+  "marketName": "SUPREME DAY",
+  "marketSlug": "SUPREME_DAY",
+  "last_updated": "2027-01-02T04:01:57Z",
+  "total_records": 1,
+  "records": [
+    {
+      "date": "01-01-2027",
+      "openPanel": "150",
+      "jodi": "66",
+      "closePanel": "259",
+      "result": "150 - 66 - 259",
+      "isHoliday": false,
+      "valid": true
+    }
+  ]
+}

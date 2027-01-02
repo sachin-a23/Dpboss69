@@ -1,0 +1,17 @@
+{
+  "marketName": "SUPREME NIGHT",
+  "marketSlug": "SUPREME_NIGHT",
+  "last_updated": "2027-01-02T04:01:59Z",
+  "total_records": 1,
+  "records": [
+    {
+      "date": "01-01-2027",
+      "openPanel": "136",
+      "jodi": "01",
+      "closePanel": "560",
+      "result": "136 - 01 - 560",
+      "isHoliday": false,
+      "valid": true
+    }
+  ]
+}

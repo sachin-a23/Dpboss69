@@ -1,0 +1,17 @@
+{
+  "marketName": "KALYAN",
+  "marketSlug": "KALYAN",
+  "last_updated": "2027-01-02T04:01:57Z",
+  "total_records": 1,
+  "records": [
+    {
+      "date": "01-01-2027",
+      "openPanel": "119",
+      "jodi": "18",
+      "closePanel": "468",
+      "result": "119 - 18 - 468",
+      "isHoliday": false,
+      "valid": true
+    }
+  ]
+}

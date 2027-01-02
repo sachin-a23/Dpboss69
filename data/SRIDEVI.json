@@ -1,0 +1,17 @@
+{
+  "marketName": "SRIDEVI",
+  "marketSlug": "SRIDEVI",
+  "last_updated": "2027-01-02T04:01:54Z",
+  "total_records": 1,
+  "records": [
+    {
+      "date": "01-01-2027",
+      "openPanel": "577",
+      "jodi": "98",
+      "closePanel": "134",
+      "result": "577 - 98 - 134",
+      "isHoliday": false,
+      "valid": true
+    }
+  ]
+}

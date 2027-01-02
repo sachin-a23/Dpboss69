@@ -1,0 +1,17 @@
+{
+  "marketName": "MILAN NIGHT",
+  "marketSlug": "MILAN_NIGHT",
+  "last_updated": "2027-01-02T04:02:00Z",
+  "total_records": 1,
+  "records": [
+    {
+      "date": "01-01-2027",
+      "openPanel": "339",
+      "jodi": "53",
+      "closePanel": "157",
+      "result": "339 - 53 - 157",
+      "isHoliday": false,
+      "valid": true
+    }
+  ]
+}

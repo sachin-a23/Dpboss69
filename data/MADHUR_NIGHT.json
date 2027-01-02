@@ -1,0 +1,17 @@
+{
+  "marketName": "MADHUR NIGHT",
+  "marketSlug": "MADHUR_NIGHT",
+  "last_updated": "2027-01-02T04:01:59Z",
+  "total_records": 1,
+  "records": [
+    {
+      "date": "01-01-2027",
+      "openPanel": "223",
+      "jodi": "76",
+      "closePanel": "448",
+      "result": "223 - 76 - 448",
+      "isHoliday": false,
+      "valid": true
+    }
+  ]
+}

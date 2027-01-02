@@ -1,0 +1,17 @@
+{
+  "marketName": "SRIDEVI NIGHT",
+  "marketSlug": "SRIDEVI_NIGHT",
+  "last_updated": "2027-01-02T04:01:58Z",
+  "total_records": 1,
+  "records": [
+    {
+      "date": "01-01-2027",
+      "openPanel": "899",
+      "jodi": "62",
+      "closePanel": "778",
+      "result": "899 - 62 - 778",
+      "isHoliday": false,
+      "valid": true
+    }
+  ]
+}

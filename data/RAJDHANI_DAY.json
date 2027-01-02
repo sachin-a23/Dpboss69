@@ -1,0 +1,17 @@
+{
+  "marketName": "RAJDHANI DAY",
+  "marketSlug": "RAJDHANI_DAY",
+  "last_updated": "2027-01-02T04:01:57Z",
+  "total_records": 1,
+  "records": [
+    {
+      "date": "01-01-2027",
+      "openPanel": "229",
+      "jodi": "36",
+      "closePanel": "240",
+      "result": "229 - 36 - 240",
+      "isHoliday": false,
+      "valid": true
+    }
+  ]
+}
